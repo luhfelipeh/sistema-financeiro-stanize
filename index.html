@@ -342,11 +342,11 @@
                 <div class="bg-dark-card border border-dark-border rounded-2xl p-6 space-y-4">
                     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                         <div>
-                            <h2 class="text-lg font-bold text-white">Contas a Pagar (Classificado por Data de Vencimento)</h2>
-                            <p class="text-xs text-zinc-400">Apenas despesas pendentes. Preencha o Valor Pago para dar baixa automática para a aba Contas Pagas.</p>
+                            <h2 class="text-lg font-bold text-white">Contas a Pagar</h2>
+                            <p class="text-xs text-zinc-400">Apenas despesas pendentes. Preencha o Valor Pago para dar baixa automática ou clique no lápis para editar.</p>
                         </div>
 
-                        <!-- SELETOR RÁPIDO DE PERÍODO -->
+                        <!-- SELETOR RÁPIDO DE PERÍODO + ORDENAÇÃO + BUSCA -->
                         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                             <div class="flex items-center gap-1 bg-dark-bg border border-dark-border p-1 rounded-xl">
                                 <button onclick="setQuickPeriodFilter('all')" id="btn-period-all" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-dark-card">Todas</button>
@@ -355,6 +355,20 @@
                                 <button onclick="setQuickPeriodFilter('month')" id="btn-period-month" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Mês</button>
                                 <button onclick="setQuickPeriodFilter('year')" id="btn-period-year" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Ano</button>
                             </div>
+
+                            <!-- CLASSIFICAR / ORDENAR (CONTAS A PAGAR) -->
+                            <div class="flex items-center gap-1.5 bg-dark-bg border border-dark-border px-2.5 py-1.5 rounded-xl">
+                                <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-brand-400"></i>
+                                <span class="text-[11px] text-zinc-400">Classificar:</span>
+                                <select id="sort-pagar-field" onchange="renderTables(); refreshIconsIfNeeded('sort-pagar-' + Date.now());" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+                                    <option value="vencimento" class="bg-dark-card text-white">Vencimento</option>
+                                    <option value="codigo" class="bg-dark-card text-white">Código</option>
+                                    <option value="mes" class="bg-dark-card text-white">Mês</option>
+                                    <option value="valor" class="bg-dark-card text-white">Valor</option>
+                                </select>
+                                <button type="button" onclick="toggleSortDir('pagar')" id="btn-sort-dir-pagar" class="px-1.5 py-0.5 rounded bg-dark-card border border-dark-border text-[11px] font-bold text-brand-400 hover:text-white" title="Alternar ordem crescente/decrescente">↑ Cresc.</button>
+                            </div>
+
                             <div class="relative w-full sm:w-48">
                                 <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-zinc-500"></i>
                                 <input type="text" id="search-despesas" oninput="debouncedRenderTables()" placeholder="Buscar..." class="w-full bg-dark-bg border border-dark-border rounded-xl pl-9 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-brand-500">
@@ -461,10 +475,10 @@
                             <h2 class="text-lg font-bold text-white flex items-center gap-2">
                                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i> Contas Pagas (Histórico de Liquidação)
                             </h2>
-                            <p class="text-xs text-zinc-400">Despesas já liquidadas. Usuários Master podem editar valores, data de vencimento e data de pagamento.</p>
+                            <p class="text-xs text-zinc-400">Despesas já liquidadas. Clique no ícone de lápis na coluna Ações para editar valores, vencimento ou pagamento.</p>
                         </div>
 
-                        <!-- SELETOR RÁPIDO DE PERÍODO -->
+                        <!-- SELETOR RÁPIDO DE PERÍODO + ORDENAÇÃO + BUSCA -->
                         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                             <div class="flex items-center gap-1 bg-dark-bg border border-dark-border p-1 rounded-xl">
                                 <button onclick="setQuickPeriodFilterPagas('all')" id="btn-period-pagas-all" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-dark-card">Todas</button>
@@ -473,6 +487,20 @@
                                 <button onclick="setQuickPeriodFilterPagas('month')" id="btn-period-pagas-month" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Mês</button>
                                 <button onclick="setQuickPeriodFilterPagas('year')" id="btn-period-pagas-year" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Ano</button>
                             </div>
+
+                            <!-- CLASSIFICAR / ORDENAR (CONTAS PAGAS) -->
+                            <div class="flex items-center gap-1.5 bg-dark-bg border border-dark-border px-2.5 py-1.5 rounded-xl">
+                                <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span class="text-[11px] text-zinc-400">Classificar:</span>
+                                <select id="sort-pagas-field" onchange="renderTables(); refreshIconsIfNeeded('sort-pagas-' + Date.now());" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+                                    <option value="vencimento" class="bg-dark-card text-white">Vencimento</option>
+                                    <option value="codigo" class="bg-dark-card text-white">Código</option>
+                                    <option value="mes" class="bg-dark-card text-white">Mês</option>
+                                    <option value="valor" class="bg-dark-card text-white">Valor</option>
+                                </select>
+                                <button type="button" onclick="toggleSortDir('pagas')" id="btn-sort-dir-pagas" class="px-1.5 py-0.5 rounded bg-dark-card border border-dark-border text-[11px] font-bold text-emerald-400 hover:text-white" title="Alternar ordem crescente/decrescente">↓ Decresc.</button>
+                            </div>
+
                             <div class="relative w-full sm:w-48">
                                 <i data-lucide="search" class="w-4 h-4 absolute left-3 top-2.5 text-zinc-500"></i>
                                 <input type="text" id="search-pagas" oninput="debouncedRenderTables()" placeholder="Buscar pagas..." class="w-full bg-dark-bg border border-dark-border rounded-xl pl-9 pr-3 py-1.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-brand-500">
@@ -770,12 +798,12 @@
         </footer>
     </div>
 
-    <!-- MODAL DE EDIÇÃO DE DESPESA (EXCLUSIVO MASTER) -->
+    <!-- MODAL DE EDIÇÃO DE DESPESA (CONTAS A PAGAR E CONTAS PAGAS) -->
     <div id="modal-edit-despesa" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/70 px-4">
         <div class="bg-dark-card border border-dark-border p-6 rounded-2xl shadow-2xl w-full max-w-lg space-y-4">
             <div class="flex items-center justify-between border-b border-dark-border pb-3">
                 <h3 class="text-sm font-bold text-white flex items-center gap-2">
-                    <i data-lucide="edit-3" class="w-4 h-4 text-brand-500"></i> Editar Lançamento (Master)
+                    <i data-lucide="edit-3" class="w-4 h-4 text-brand-500"></i> Editar Despesa / Conta
                 </h3>
                 <button onclick="closeEditDespesaModal()" class="text-zinc-400 hover:text-white">✕</button>
             </div>
@@ -788,7 +816,7 @@
                     </div>
                     <div>
                         <label class="block text-xs text-zinc-400 mb-1">Empresa</label>
-                        <input type="text" id="edit-despesa-empresa" placeholder="Stanize" class="w-full bg-dark-bg border border-dark-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
+                        <input type="text" id="edit-despesa-empresa" list="empresas-datalist" placeholder="Stanize" class="w-full bg-dark-bg border border-dark-border rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-brand-500">
                     </div>
                     <div>
                         <label class="block text-xs text-zinc-400 mb-1">Lançamento</label>
@@ -850,6 +878,12 @@
         let selectedPagasIds = new Set();
         let quickPeriodFilter = 'all';
         let quickPeriodFilterPagas = 'all';
+
+        // Direção da ordenação por aba ('asc' = crescente, 'desc' = decrescente)
+        let sortDirection = {
+            pagar: 'asc',
+            pagas: 'desc'
+        };
 
         // Modos de visualização por empresa: 'separated' (separado) ou 'unified' (unificado/único)
         let recebidosChartMode = 'separated';
@@ -974,8 +1008,73 @@
                 .replace(/"/g, '&quot;');
         }
 
-        function escapeJs(str) {
-            return String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        function toggleSortDir(section) {
+            sortDirection[section] = sortDirection[section] === 'asc' ? 'desc' : 'asc';
+            const btn = document.getElementById(`btn-sort-dir-${section}`);
+            if (btn) {
+                btn.textContent = sortDirection[section] === 'asc' ? '↑ Cresc.' : '↓ Decresc.';
+            }
+            renderTables();
+            refreshIconsIfNeeded(`sort-dir-${section}-${Date.now()}`);
+        }
+
+        function getMonthSortIndex(item) {
+            if (item.mes) {
+                const idx = monthMap[String(item.mes).toLowerCase().trim()];
+                if (idx !== undefined) return idx;
+            }
+            const dt = item.dataVencimento || item.dataLancamento || item.dataPagamento;
+            if (dt && dt.includes('-')) {
+                const parts = dt.split('-');
+                if (parts.length >= 2) {
+                    const m = parseInt(parts[1], 10) - 1;
+                    if (!isNaN(m) && m >= 0 && m <= 11) return m;
+                }
+            }
+            return 99;
+        }
+
+        function sortDespesasList(list, section, isSeparatedByCompany) {
+            const fieldEl = document.getElementById(`sort-${section}-field`);
+            const field = fieldEl ? fieldEl.value : 'vencimento';
+            const dir = sortDirection[section] === 'desc' ? -1 : 1;
+
+            return [...list].sort((a, b) => {
+                if (isSeparatedByCompany) {
+                    const empCmp = resolveEmpresa(a).localeCompare(resolveEmpresa(b), 'pt-BR');
+                    if (empCmp !== 0) return empCmp;
+                }
+
+                let cmp = 0;
+                if (field === 'codigo') {
+                    const codA = Number(a.codigo) || 0;
+                    const codB = Number(b.codigo) || 0;
+                    cmp = codA - codB;
+                } else if (field === 'vencimento') {
+                    const dtA = a.dataVencimento || '9999-12-31';
+                    const dtB = b.dataVencimento || '9999-12-31';
+                    cmp = dtA.localeCompare(dtB);
+                } else if (field === 'mes') {
+                    const mA = getMonthSortIndex(a);
+                    const mB = getMonthSortIndex(b);
+                    cmp = mA - mB;
+                    if (cmp === 0) {
+                        const dtA = a.dataVencimento || '9999-12-31';
+                        const dtB = b.dataVencimento || '9999-12-31';
+                        cmp = dtA.localeCompare(dtB);
+                    }
+                } else if (field === 'valor') {
+                    const valA = section === 'pagas'
+                        ? (parseFloat(a.valorPago) || parseFloat(a.valor) || 0)
+                        : (parseFloat(a.valor) || 0);
+                    const valB = section === 'pagas'
+                        ? (parseFloat(b.valorPago) || parseFloat(b.valor) || 0)
+                        : (parseFloat(b.valor) || 0);
+                    cmp = valA - valB;
+                }
+
+                return cmp * dir;
+            });
         }
 
         function setRecebidosChartMode(mode) {
@@ -1017,6 +1116,7 @@
             'julho': 6, 'agosto': 7, 'setembro': 8, 'outubro': 9, 'novembro': 10, 'dezembro': 11
         };
 
+        // Substitua pelo URL exato do seu projeto Supabase caso ainda não tenha atualizado
         const SUPABASE_URL = "https://iqhlxwfjdhieqc.supabase.co";
         const SUPABASE_KEY = "sb_publishable_TAZ_tAWNqhqv0tWKuVN-sA_emVZcHeK";
         let supabaseClient = null;
@@ -1112,11 +1212,11 @@
                 updateAll();
             });
 
-            // SALVAR EDIÇÃO DO MODAL (EXCLUSIVO MASTER)
+            // SALVAR EDIÇÃO DO MODAL (CONTAS A PAGAR E CONTAS PAGAS)
             document.getElementById('form-edit-despesa').addEventListener('submit', (e) => {
                 e.preventDefault();
-                if (!currentUser || currentUser.role !== 'MASTER') {
-                    alert('Apenas usuários com perfil MASTER podem editar lançamentos.');
+                if (!currentUser) {
+                    alert('Faça login para editar lançamentos.');
                     return;
                 }
 
@@ -1686,7 +1786,6 @@
 
         function renderTables() {
             const { fDespesas, fEntradas } = getFilteredData();
-            const isMaster = currentUser && currentUser.role === 'MASTER';
             const selectedEmpPagar = document.getElementById('select-empresa-pagar')?.value || 'all';
             const selectedEmpPagas = document.getElementById('select-empresa-pagas')?.value || 'all';
 
@@ -1700,22 +1799,14 @@
                 contasPagar = contasPagar.filter(d => resolveEmpresa(d) === selectedEmpPagar);
             }
 
-            const filteredDesp = contasPagar.filter(d => 
+            let filteredDesp = contasPagar.filter(d => 
                 (d.descricao || '').toLowerCase().includes(searchPendentes) || 
                 (d.tipoDespesa || '').toLowerCase().includes(searchPendentes) ||
                 resolveEmpresa(d).toLowerCase().includes(searchPendentes) ||
                 String(d.codigo || '').toLowerCase().includes(searchPendentes)
             );
 
-            filteredDesp.sort((a, b) => {
-                if (companyViewMode.pagar === 'separated') {
-                    const empCmp = resolveEmpresa(a).localeCompare(resolveEmpresa(b), 'pt-BR');
-                    if (empCmp !== 0) return empCmp;
-                }
-                const dtA = a.dataVencimento || '9999-12-31';
-                const dtB = b.dataVencimento || '9999-12-31';
-                return dtA.localeCompare(dtB);
-            });
+            filteredDesp = sortDespesasList(filteredDesp, 'pagar', companyViewMode.pagar === 'separated');
 
             if (filteredDesp.length === 0) {
                 tbodyDespesas.innerHTML = `<tr><td colspan="12" class="p-4 text-center text-zinc-500">Nenhuma conta a pagar pendente.</td></tr>`;
@@ -1753,9 +1844,6 @@
                     const isChecked = selectedDespesasIds.has(d.id) ? 'checked' : '';
                     const catColor = getCategoryColor(d.tipoDespesa);
                     const empColor = getCategoryColor(empName);
-                    const editBtn = isMaster 
-                        ? `<button onclick="openEditDespesaModal(${d.id})" class="text-zinc-400 hover:text-brand-400" title="Editar (Master)"><i data-lucide="edit-2" class="w-4 h-4"></i></button>` 
-                        : `<span class="text-zinc-600 cursor-not-allowed" title="Edição restrita ao Master"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>`;
 
                     rowsHtml.push(`
                         <tr class="hover:bg-dark-hover/50 transition">
@@ -1791,7 +1879,7 @@
                             </td>
                             <td class="p-3 text-center">
                                 <div class="flex items-center justify-center gap-2">
-                                    ${editBtn}
+                                    <button onclick="openEditDespesaModal(${d.id})" class="text-zinc-400 hover:text-brand-400" title="Editar Despesa"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
                                     <button onclick="deleteDespesa(${d.id})" class="text-zinc-500 hover:text-rose-400" title="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                                 </div>
                             </td>
@@ -1811,22 +1899,14 @@
                 contasPagas = contasPagas.filter(d => resolveEmpresa(d) === selectedEmpPagas);
             }
 
-            const filteredPagas = contasPagas.filter(d => 
+            let filteredPagas = contasPagas.filter(d => 
                 (d.descricao || '').toLowerCase().includes(searchPagas) || 
                 (d.tipoDespesa || '').toLowerCase().includes(searchPagas) ||
                 resolveEmpresa(d).toLowerCase().includes(searchPagas) ||
                 String(d.codigo || '').toLowerCase().includes(searchPagas)
             );
 
-            filteredPagas.sort((a, b) => {
-                if (companyViewMode.pagas === 'separated') {
-                    const empCmp = resolveEmpresa(a).localeCompare(resolveEmpresa(b), 'pt-BR');
-                    if (empCmp !== 0) return empCmp;
-                }
-                const dtA = a.dataPagamento || a.dataVencimento || '0000-00-00';
-                const dtB = b.dataPagamento || b.dataVencimento || '0000-00-00';
-                return dtB.localeCompare(dtA);
-            });
+            filteredPagas = sortDespesasList(filteredPagas, 'pagas', companyViewMode.pagas === 'separated');
 
             if (filteredPagas.length === 0) {
                 tbodyPagas.innerHTML = `<tr><td colspan="13" class="p-4 text-center text-zinc-500">Nenhuma despesa paga encontrada neste filtro.</td></tr>`;
@@ -1864,9 +1944,6 @@
                     const isChecked = selectedPagasIds.has(d.id) ? 'checked' : '';
                     const catColor = getCategoryColor(d.tipoDespesa);
                     const empColor = getCategoryColor(empName);
-                    const editBtn = isMaster 
-                        ? `<button onclick="openEditDespesaModal(${d.id})" class="text-zinc-400 hover:text-brand-400" title="Editar Valores/Datas (Master)"><i data-lucide="edit-2" class="w-4 h-4"></i></button>` 
-                        : `<span class="text-zinc-600 cursor-not-allowed" title="Edição restrita ao Master"><i data-lucide="lock" class="w-3.5 h-3.5"></i></span>`;
 
                     pagasHtml.push(`
                         <tr class="hover:bg-dark-hover/50 transition">
@@ -1898,7 +1975,7 @@
                             </td>
                             <td class="p-3 text-center">
                                 <div class="flex items-center justify-center gap-2">
-                                    ${editBtn}
+                                    <button onclick="openEditDespesaModal(${d.id})" class="text-zinc-400 hover:text-brand-400" title="Editar Conta Paga"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
                                     <button onclick="deleteDespesa(${d.id})" class="text-zinc-500 hover:text-rose-400" title="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                                 </div>
                             </td>
@@ -1942,8 +2019,8 @@
         }
 
         function openEditDespesaModal(id) {
-            if (!currentUser || currentUser.role !== 'MASTER') {
-                alert('Apenas usuários com perfil MASTER podem editar lançamentos.');
+            if (!currentUser) {
+                alert('Faça login para editar lançamentos.');
                 return;
             }
             const d = despesas.find(item => item.id == id);
@@ -2483,9 +2560,7 @@
 
                 e.target.value = '';
                 saveAndSyncData();
-                alert(`Planilha importada com sucesso!
-• ${novos} novos itens.
-• ${atualizados} itens atualizados.`);
+                alert(`Planilha importada com sucesso!\n• ${novos} novos itens.\n• ${atualizados} itens atualizados.`);
                 updateAll();
             };
             reader.readAsArrayBuffer(file);
