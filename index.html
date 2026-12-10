@@ -99,38 +99,38 @@
 
                 <!-- MENU NAVEGAÇÃO -->
                 <nav class="hidden lg:flex items-center gap-1 bg-dark-bg p-1 rounded-xl border border-dark-border">
-                    <button onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-white bg-dark-card shadow">
+                    <button type="button" onclick="switchTab('dashboard')" id="nav-dashboard" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-white bg-dark-card shadow">
                         <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Visão Geral
                     </button>
-                    <button onclick="switchTab('lancardespesa')" id="nav-lancardespesa" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
+                    <button type="button" onclick="switchTab('lancardespesa')" id="nav-lancardespesa" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
                         <i data-lucide="plus-circle" class="w-4 h-4 text-rose-400"></i> Lançar Despesa
                     </button>
-                    <button onclick="switchTab('despesas')" id="nav-despesas" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
+                    <button type="button" onclick="switchTab('despesas')" id="nav-despesas" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
                         <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i> Contas a Pagar
                     </button>
-                    <button onclick="switchTab('pagas')" id="nav-pagas" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
+                    <button type="button" onclick="switchTab('pagas')" id="nav-pagas" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
                         <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i> Contas Pagas
                     </button>
-                    <button onclick="switchTab('entradas')" id="nav-entradas" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
+                    <button type="button" onclick="switchTab('entradas')" id="nav-entradas" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
                         <i data-lucide="arrow-down-left" class="w-4 h-4"></i> Entradas
                     </button>
-                    <button onclick="switchTab('diretoria')" id="nav-diretoria" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
+                    <button type="button" onclick="switchTab('diretoria')" id="nav-diretoria" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white">
                         <i data-lucide="presentation" class="w-4 h-4"></i> Diretoria & Dash
                     </button>
-                    <button onclick="switchTab('usuarios')" id="nav-usuarios" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white hidden">
+                    <button type="button" onclick="switchTab('usuarios')" id="nav-usuarios" class="nav-btn px-3 py-2 rounded-lg text-xs font-medium transition flex items-center gap-1.5 text-zinc-400 hover:text-white hidden">
                         <i data-lucide="users" class="w-4 h-4"></i> Usuários
                     </button>
                 </nav>
 
                 <div class="flex items-center gap-3">
-                    <button onclick="manualSync()" class="p-2 text-emerald-400 hover:text-emerald-300 bg-dark-bg border border-dark-border rounded-lg transition shadow flex items-center gap-1.5 text-xs font-bold px-3" title="Sincronizar com Nuvem">
+                    <button type="button" onclick="manualSync()" class="p-2 text-emerald-400 hover:text-emerald-300 bg-dark-bg border border-dark-border rounded-lg transition shadow flex items-center gap-1.5 text-xs font-bold px-3" title="Sincronizar com Nuvem">
                         <i data-lucide="cloud" class="w-4 h-4"></i> <span id="sync-status-text">Nuvem Conectada</span>
                     </button>
                     <div class="text-right hidden sm:block">
                         <div id="user-display-email" class="text-sm font-medium text-white">administrativo@stanize.com.br</div>
                         <div id="user-display-role" class="text-xs text-brand-500 font-semibold uppercase">Master</div>
                     </div>
-                    <button onclick="logout()" class="p-2 text-zinc-400 hover:text-rose-400 bg-dark-bg border border-dark-border rounded-lg transition" title="Sair">
+                    <button type="button" onclick="logout()" class="p-2 text-zinc-400 hover:text-rose-400 bg-dark-bg border border-dark-border rounded-lg transition" title="Sair">
                         <i data-lucide="log-out" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -138,13 +138,13 @@
 
             <!-- MENU MOBILE -->
             <div class="lg:hidden flex border-t border-dark-border overflow-x-auto p-2 gap-2 custom-scrollbar">
-                <button onclick="switchTab('dashboard')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-dark-card text-white whitespace-nowrap">Visão Geral</button>
-                <button onclick="switchTab('lancardespesa')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Lançar Despesa</button>
-                <button onclick="switchTab('despesas')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Contas a Pagar</button>
-                <button onclick="switchTab('pagas')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Contas Pagas</button>
-                <button onclick="switchTab('entradas')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Entradas</button>
-                <button onclick="switchTab('diretoria')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Diretoria & Dash</button>
-                <button onclick="switchTab('usuarios')" id="mob-nav-usuarios" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap hidden">Usuários</button>
+                <button type="button" onclick="switchTab('dashboard')" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-dark-card text-white whitespace-nowrap">Visão Geral</button>
+                <button type="button" onclick="switchTab('lancardespesa')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Lançar Despesa</button>
+                <button type="button" onclick="switchTab('despesas')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Contas a Pagar</button>
+                <button type="button" onclick="switchTab('pagas')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Contas Pagas</button>
+                <button type="button" onclick="switchTab('entradas')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Entradas</button>
+                <button type="button" onclick="switchTab('diretoria')" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap">Diretoria & Dash</button>
+                <button type="button" onclick="switchTab('usuarios')" id="mob-nav-usuarios" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 whitespace-nowrap hidden">Usuários</button>
             </div>
         </header>
 
@@ -158,12 +158,12 @@
                         <i data-lucide="file-up" class="w-4 h-4"></i> Anexar Planilha
                         <input type="file" id="excel-file-input" accept=".xlsx, .xls, .csv" class="hidden">
                     </label>
-                    <button onclick="exportData()" class="bg-dark-bg hover:bg-dark-hover border border-dark-border text-zinc-300 hover:text-white text-sm font-medium px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
+                    <button type="button" onclick="exportData()" class="bg-dark-bg hover:bg-dark-hover border border-dark-border text-zinc-300 hover:text-white text-sm font-medium px-4 py-2.5 rounded-xl transition flex items-center justify-center gap-2">
                         <i data-lucide="download" class="w-4 h-4"></i> Baixar Padrão
                     </button>
                     <div id="active-filter-badge" class="hidden items-center gap-2 bg-brand-500/20 border border-brand-500/30 px-3 py-1.5 rounded-xl text-xs text-brand-300">
                         <span>Filtro Ativo: <strong id="filter-badge-text"></strong></span>
-                        <button onclick="clearCategoryFilter()" class="hover:text-white font-bold ml-1">✕</button>
+                        <button type="button" onclick="clearCategoryFilter()" class="hover:text-white font-bold ml-1">✕</button>
                     </div>
                 </div>
 
@@ -175,8 +175,8 @@
                         <span class="text-xs text-zinc-400">Até:</span>
                         <input type="date" id="filter-end-date" class="bg-transparent text-xs text-white focus:outline-none">
                     </div>
-                    <button onclick="updateAll()" class="bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold px-4 py-2.5 rounded-xl text-white transition">Filtrar</button>
-                    <button onclick="clearDateFilter()" class="text-xs text-zinc-400 hover:text-white underline">Limpar</button>
+                    <button type="button" onclick="updateAll()" class="bg-zinc-800 hover:bg-zinc-700 text-xs font-semibold px-4 py-2.5 rounded-xl text-white transition">Filtrar</button>
+                    <button type="button" onclick="clearDateFilter()" class="text-xs text-zinc-400 hover:text-white underline">Limpar</button>
                 </div>
             </div>
 
@@ -242,7 +242,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-zinc-300 mb-1">Empresa (Opcional)</label>
-                                <input type="text" id="novo-despesa-empresa" placeholder="Ex: Stanize, Cliente X..." class="w-full bg-dark-bg border border-dark-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500">
+                                <input type="text" id="novo-despesa-empresa" placeholder="Ex: Stanize, B&B, Lacan..." class="w-full bg-dark-bg border border-dark-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold text-zinc-300 mb-1">Data Lançamento *</label>
@@ -294,7 +294,6 @@
 
             <!-- TAB 3: CONTAS A PAGAR -->
             <section id="tab-despesas" class="tab-content hidden space-y-6">
-                <!-- CONTROLE POR EMPRESA: SEPARADO VS ÚNICO (CONTAS A PAGAR) -->
                 <div class="bg-dark-card border border-brand-500/30 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div class="p-2 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/20">
@@ -325,7 +324,6 @@
                     </div>
                 </div>
 
-                <!-- RESUMO DINÂMICO POR EMPRESA (CONTAS A PAGAR) -->
                 <div id="company-summary-pagar" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -343,24 +341,22 @@
                     <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-lg font-bold text-white">Contas a Pagar</h2>
-                            <p class="text-xs text-zinc-400">Apenas despesas pendentes. Preencha o Valor Pago para dar baixa automática ou clique no lápis para editar.</p>
+                            <p class="text-xs text-zinc-400">Apenas despesas pendentes. Preencha o Valor Pago para dar baixa automática ou clique em Editar.</p>
                         </div>
 
-                        <!-- SELETOR RÁPIDO DE PERÍODO + ORDENAÇÃO + BUSCA -->
                         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                             <div class="flex items-center gap-1 bg-dark-bg border border-dark-border p-1 rounded-xl">
-                                <button onclick="setQuickPeriodFilter('all')" id="btn-period-all" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-dark-card">Todas</button>
-                                <button onclick="setQuickPeriodFilter('day')" id="btn-period-day" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Hoje</button>
-                                <button onclick="setQuickPeriodFilter('week')" id="btn-period-week" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Esta Semana</button>
-                                <button onclick="setQuickPeriodFilter('month')" id="btn-period-month" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Mês</button>
-                                <button onclick="setQuickPeriodFilter('year')" id="btn-period-year" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Ano</button>
+                                <button type="button" onclick="setQuickPeriodFilter('all')" id="btn-period-all" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-dark-card">Todas</button>
+                                <button type="button" onclick="setQuickPeriodFilter('day')" id="btn-period-day" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Hoje</button>
+                                <button type="button" onclick="setQuickPeriodFilter('week')" id="btn-period-week" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Esta Semana</button>
+                                <button type="button" onclick="setQuickPeriodFilter('month')" id="btn-period-month" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Mês</button>
+                                <button type="button" onclick="setQuickPeriodFilter('year')" id="btn-period-year" class="btn-period px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Ano</button>
                             </div>
 
-                            <!-- CLASSIFICAR / ORDENAR (CONTAS A PAGAR) -->
                             <div class="flex items-center gap-1.5 bg-dark-bg border border-dark-border px-2.5 py-1.5 rounded-xl">
                                 <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-brand-400"></i>
                                 <span class="text-[11px] text-zinc-400">Classificar:</span>
-                                <select id="sort-pagar-field" onchange="renderTables(); refreshIconsIfNeeded('sort-pagar-' + Date.now());" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+                                <select id="sort-pagar-field" onchange="renderTables();" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
                                     <option value="vencimento" class="bg-dark-card text-white">Vencimento</option>
                                     <option value="codigo" class="bg-dark-card text-white">Código</option>
                                     <option value="mes" class="bg-dark-card text-white">Mês</option>
@@ -376,17 +372,16 @@
                         </div>
                     </div>
 
-                    <!-- BARRA FLUTUANTE DE AÇÕES EM MASSA -->
                     <div id="bulk-actions-bar" class="hidden bg-dark-bg border border-brand-500/40 p-3 rounded-xl flex items-center justify-between gap-3 transition">
                         <div class="text-xs text-brand-400 font-bold flex items-center gap-2">
                             <i data-lucide="check-square" class="w-4 h-4"></i>
                             <span id="selected-count">0</span> itens selecionados
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="deleteSelectedDespesas()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
+                            <button type="button" onclick="deleteSelectedDespesas()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Excluir Selecionados
                             </button>
-                            <button onclick="deleteAllDespesas('pendentes')" class="bg-zinc-800 hover:bg-zinc-700 text-rose-400 hover:text-rose-300 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-rose-500/20">
+                            <button type="button" onclick="deleteAllDespesas('pendentes')" class="bg-zinc-800 hover:bg-zinc-700 text-rose-400 hover:text-rose-300 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-rose-500/20">
                                 <i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i> Excluir TODAS Pendentes
                             </button>
                         </div>
@@ -418,9 +413,8 @@
                 </div>
             </section>
 
-            <!-- NOVA TAB 4: CONTAS PAGAS -->
+            <!-- TAB 4: CONTAS PAGAS -->
             <section id="tab-pagas" class="tab-content hidden space-y-6">
-                <!-- CONTROLE POR EMPRESA: SEPARADO VS ÚNICO (CONTAS PAGAS) -->
                 <div class="bg-dark-card border border-emerald-500/30 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/20">
@@ -451,7 +445,6 @@
                     </div>
                 </div>
 
-                <!-- RESUMO DINÂMICO POR EMPRESA (CONTAS PAGAS) -->
                 <div id="company-summary-pagas" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -475,24 +468,22 @@
                             <h2 class="text-lg font-bold text-white flex items-center gap-2">
                                 <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400"></i> Contas Pagas (Histórico de Liquidação)
                             </h2>
-                            <p class="text-xs text-zinc-400">Despesas já liquidadas. Clique no ícone de lápis na coluna Ações para editar valores, vencimento ou pagamento.</p>
+                            <p class="text-xs text-zinc-400">Despesas já liquidadas. Clique em Editar na coluna Ações para alterar valores, vencimento ou pagamento.</p>
                         </div>
 
-                        <!-- SELETOR RÁPIDO DE PERÍODO + ORDENAÇÃO + BUSCA -->
                         <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
                             <div class="flex items-center gap-1 bg-dark-bg border border-dark-border p-1 rounded-xl">
-                                <button onclick="setQuickPeriodFilterPagas('all')" id="btn-period-pagas-all" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-dark-card">Todas</button>
-                                <button onclick="setQuickPeriodFilterPagas('day')" id="btn-period-pagas-day" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Hoje</button>
-                                <button onclick="setQuickPeriodFilterPagas('week')" id="btn-period-pagas-week" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Esta Semana</button>
-                                <button onclick="setQuickPeriodFilterPagas('month')" id="btn-period-pagas-month" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Mês</button>
-                                <button onclick="setQuickPeriodFilterPagas('year')" id="btn-period-pagas-year" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Ano</button>
+                                <button type="button" onclick="setQuickPeriodFilterPagas('all')" id="btn-period-pagas-all" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-white bg-dark-card">Todas</button>
+                                <button type="button" onclick="setQuickPeriodFilterPagas('day')" id="btn-period-pagas-day" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Hoje</button>
+                                <button type="button" onclick="setQuickPeriodFilterPagas('week')" id="btn-period-pagas-week" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Esta Semana</button>
+                                <button type="button" onclick="setQuickPeriodFilterPagas('month')" id="btn-period-pagas-month" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Mês</button>
+                                <button type="button" onclick="setQuickPeriodFilterPagas('year')" id="btn-period-pagas-year" class="btn-period-pagas px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Este Ano</button>
                             </div>
 
-                            <!-- CLASSIFICAR / ORDENAR (CONTAS PAGAS) -->
                             <div class="flex items-center gap-1.5 bg-dark-bg border border-dark-border px-2.5 py-1.5 rounded-xl">
                                 <i data-lucide="arrow-up-down" class="w-3.5 h-3.5 text-emerald-400"></i>
                                 <span class="text-[11px] text-zinc-400">Classificar:</span>
-                                <select id="sort-pagas-field" onchange="renderTables(); refreshIconsIfNeeded('sort-pagas-' + Date.now());" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
+                                <select id="sort-pagas-field" onchange="renderTables();" class="bg-transparent text-xs font-semibold text-white focus:outline-none cursor-pointer">
                                     <option value="vencimento" class="bg-dark-card text-white">Vencimento</option>
                                     <option value="codigo" class="bg-dark-card text-white">Código</option>
                                     <option value="mes" class="bg-dark-card text-white">Mês</option>
@@ -508,17 +499,16 @@
                         </div>
                     </div>
 
-                    <!-- BARRA FLUTUANTE DE AÇÕES EM MASSA (CONTAS PAGAS) -->
                     <div id="bulk-actions-bar-pagas" class="hidden bg-dark-bg border border-brand-500/40 p-3 rounded-xl flex items-center justify-between gap-3 transition">
                         <div class="text-xs text-brand-400 font-bold flex items-center gap-2">
                             <i data-lucide="check-square" class="w-4 h-4"></i>
                             <span id="selected-count-pagas">0</span> itens selecionados
                         </div>
                         <div class="flex items-center gap-2">
-                            <button onclick="deleteSelectedPagas()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
+                            <button type="button" onclick="deleteSelectedPagas()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 shadow">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Excluir Selecionados
                             </button>
-                            <button onclick="deleteAllDespesas('pagas')" class="bg-zinc-800 hover:bg-zinc-700 text-rose-400 hover:text-rose-300 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-rose-500/20">
+                            <button type="button" onclick="deleteAllDespesas('pagas')" class="bg-zinc-800 hover:bg-zinc-700 text-rose-400 hover:text-rose-300 text-xs font-semibold px-3 py-2 rounded-lg transition flex items-center gap-1.5 border border-rose-500/20">
                                 <i data-lucide="alert-octagon" class="w-3.5 h-3.5"></i> Excluir TODAS Pagas
                             </button>
                         </div>
@@ -551,9 +541,8 @@
                 </div>
             </section>
 
-            <!-- TAB 5: ENTRADAS MANUAIS & VALORES RECEBIDOS POR EMPRESA -->
+            <!-- TAB 5: ENTRADAS -->
             <section id="tab-entradas" class="tab-content hidden space-y-6">
-                <!-- GRÁFICO DE BARRAS DE VALORES RECEBIDOS POR EMPRESA (SEPARADO VS UNIFICADO) -->
                 <div class="bg-dark-card border border-emerald-500/30 p-6 rounded-2xl space-y-4">
                     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-dark-border pb-4">
                         <div>
@@ -574,7 +563,6 @@
                     </div>
 
                     <div id="recebidos-empresa-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
-
                     <div class="h-72"><canvas id="chart-recebidos-empresa"></canvas></div>
                 </div>
 
@@ -587,7 +575,7 @@
                             <input type="hidden" id="entrada-edit-id">
                             <div>
                                 <label class="block text-xs font-medium text-zinc-400 mb-1">Empresa (Opcional)</label>
-                                <input type="text" id="entrada-empresa" list="empresas-datalist" placeholder="Ex: Stanize, Cliente X..." class="w-full bg-dark-bg border border-dark-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500">
+                                <input type="text" id="entrada-empresa" list="empresas-datalist" placeholder="Ex: Stanize, B&B, Lacan..." class="w-full bg-dark-bg border border-dark-border rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-brand-500">
                                 <datalist id="empresas-datalist"></datalist>
                             </div>
                             <div>
@@ -633,9 +621,8 @@
                 </div>
             </section>
 
-            <!-- TAB 6: DIRETORIA & DASHBOARD EXECUTIVO COMPLETO -->
+            <!-- TAB 6: DIRETORIA -->
             <section id="tab-diretoria" class="tab-content hidden space-y-6">
-                <!-- TOP HEADER BAR COM SELETOR DE MÊS -->
                 <div class="bg-gradient-to-r from-zinc-900 via-dark-card to-brand-950/40 border border-brand-500/30 p-6 sm:p-8 rounded-3xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
                     <div class="space-y-2">
                         <span class="px-3 py-1 bg-brand-500/20 text-brand-400 border border-brand-500/30 rounded-full text-xs font-semibold uppercase tracking-wider">Relatório Executivo</span>
@@ -643,7 +630,6 @@
                         <p class="text-zinc-400 text-xs sm:text-sm">Compare receitas, custos e margem operacional com dados consolidados.</p>
                     </div>
 
-                    <!-- SELETOR DE MÊS DA DIRETORIA -->
                     <div class="bg-dark-bg border border-dark-border p-3 rounded-2xl flex items-center gap-3 w-full md:w-auto">
                         <i data-lucide="filter" class="w-5 h-5 text-brand-500"></i>
                         <div>
@@ -667,70 +653,48 @@
                     </div>
                 </div>
 
-                <!-- CARDS DE RESUMO EXECUTIVO DO MÊS -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    <div class="bg-dark-card border border-dark-border p-5 rounded-2xl relative overflow-hidden">
+                    <div class="bg-dark-card border border-dark-border p-5 rounded-2xl">
                         <div class="text-xs font-semibold text-zinc-400 uppercase">Receita (Entradas Mês)</div>
                         <div id="dir-kpi-entradas" class="text-2xl font-black text-emerald-400 mt-1">R$ 0,00</div>
-                        <div class="text-[10px] text-zinc-500 mt-2 flex items-center gap-1">
-                            <i data-lucide="arrow-down-left" class="w-3.5 h-3.5 text-emerald-400"></i> Faturamento do mês
-                        </div>
+                        <div class="text-[10px] text-zinc-500 mt-2">Faturamento do mês</div>
                     </div>
-                    <div class="bg-dark-card border border-dark-border p-5 rounded-2xl relative overflow-hidden">
+                    <div class="bg-dark-card border border-dark-border p-5 rounded-2xl">
                         <div class="text-xs font-semibold text-zinc-400 uppercase">Custos (Saídas Mês)</div>
                         <div id="dir-kpi-saidas" class="text-2xl font-black text-rose-400 mt-1">R$ 0,00</div>
-                        <div class="text-[10px] text-zinc-500 mt-2 flex items-center gap-1">
-                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-rose-400"></i> Despesas totais do mês
-                        </div>
+                        <div class="text-[10px] text-zinc-500 mt-2">Despesas totais do mês</div>
                     </div>
-                    <div class="bg-dark-card border border-dark-border p-5 rounded-2xl relative overflow-hidden">
+                    <div class="bg-dark-card border border-dark-border p-5 rounded-2xl">
                         <div class="text-xs font-semibold text-zinc-400 uppercase">Resultado Líquido</div>
                         <div id="dir-kpi-resultado" class="text-2xl font-black text-white mt-1">R$ 0,00</div>
                         <div id="dir-kpi-margem" class="text-[10px] font-bold text-zinc-400 mt-2">Margem: 0%</div>
                     </div>
-                    <div class="bg-dark-card border border-dark-border p-5 rounded-2xl relative overflow-hidden">
+                    <div class="bg-dark-card border border-dark-border p-5 rounded-2xl">
                         <div class="text-xs font-semibold text-zinc-400 uppercase">Contas em Aberto</div>
                         <div id="dir-kpi-pendente" class="text-2xl font-black text-amber-400 mt-1">R$ 0,00</div>
                         <div class="text-[10px] text-zinc-500 mt-2">Pendente de liquidação</div>
                     </div>
                 </div>
 
-                <!-- GRÁFICO COMPARATIVO ENTRADAS X SAÍDAS MÊS A MÊS -->
                 <div class="bg-dark-card border border-brand-500/30 p-6 rounded-2xl space-y-4">
-                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-dark-border pb-4">
-                        <div>
-                            <h3 class="text-sm font-semibold text-zinc-200 uppercase flex items-center gap-2">
-                                <i data-lucide="bar-chart-2" class="w-4 h-4 text-brand-500"></i> Comparativo Mensal: Entradas vs Saídas
-                            </h3>
-                            <p class="text-xs text-zinc-400">Visualização dinâmica consolidada ou focada mês a mês</p>
-                        </div>
-                    </div>
+                    <h3 class="text-sm font-semibold text-zinc-200 uppercase">Comparativo Mensal: Entradas vs Saídas</h3>
                     <div class="h-80"><canvas id="dir-chart-comparativo-mensal"></canvas></div>
                 </div>
 
-                <!-- GRÁFICOS DIRETORIA -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     <div class="bg-dark-card border border-dark-border p-6 rounded-2xl">
-                        <h3 class="text-sm font-semibold text-zinc-200 uppercase mb-4 flex items-center gap-2">
-                            <i data-lucide="bar-chart-2" class="w-4 h-4 text-brand-500"></i> Balanço Geral (Créditos vs Custos)
-                        </h3>
+                        <h3 class="text-sm font-semibold text-zinc-200 uppercase mb-4">Balanço Geral (Créditos vs Custos)</h3>
                         <div class="h-72"><canvas id="dir-chart-balanco"></canvas></div>
                     </div>
                     <div class="bg-dark-card border border-dark-border p-6 rounded-2xl">
-                        <h3 class="text-sm font-semibold text-zinc-200 uppercase mb-4 flex items-center gap-2">
-                            <i data-lucide="pie-chart" class="w-4 h-4 text-brand-500"></i> Distribuição dos Custos no Mês
-                        </h3>
+                        <h3 class="text-sm font-semibold text-zinc-200 uppercase mb-4">Distribuição dos Custos no Mês</h3>
                         <div class="h-72 flex items-center justify-center"><canvas id="dir-chart-tipo"></canvas></div>
                     </div>
                 </div>
 
-                <!-- TABELA COMPARATIVA DE TIPOS DE DESPESA VS RECEITA -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="lg:col-span-2 bg-dark-card border border-dark-border p-6 rounded-2xl space-y-4">
-                        <h3 class="text-sm font-semibold text-zinc-200 uppercase flex items-center justify-between">
-                            <span>Impacto por Tipo de Despesa no Mês</span>
-                            <span class="text-xs text-zinc-400 font-normal">% referente às saídas</span>
-                        </h3>
+                        <h3 class="text-sm font-semibold text-zinc-200 uppercase">Impacto por Tipo de Despesa no Mês</h3>
                         <div class="overflow-x-auto custom-scrollbar">
                             <table class="w-full text-left text-xs text-zinc-300">
                                 <thead class="bg-dark-bg text-zinc-400 uppercase font-semibold border-b border-dark-border">
@@ -746,17 +710,14 @@
                         </div>
                     </div>
 
-                    <!-- RANKING TOP MAIORES DESPESAS DO MÊS -->
                     <div class="bg-dark-card border border-dark-border p-6 rounded-2xl space-y-4">
-                        <h3 class="text-sm font-semibold text-zinc-200 uppercase flex items-center gap-2">
-                            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400"></i> Top 5 Maiores Gastos
-                        </h3>
+                        <h3 class="text-sm font-semibold text-zinc-200 uppercase">Top 5 Maiores Gastos</h3>
                         <div id="dir-top-gastos-list" class="space-y-3"></div>
                     </div>
                 </div>
             </section>
 
-            <!-- TAB 7: GESTÃO DE USUÁRIOS -->
+            <!-- TAB 7: USUÁRIOS -->
             <section id="tab-usuarios" class="tab-content hidden space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
                     <div class="bg-dark-card border border-dark-border p-6 rounded-2xl space-y-4">
@@ -790,7 +751,6 @@
                     </div>
                 </div>
             </section>
-
         </main>
 
         <footer class="bg-dark-card border-t border-dark-border py-4 text-center text-xs text-zinc-500">
@@ -798,14 +758,14 @@
         </footer>
     </div>
 
-    <!-- MODAL DE EDIÇÃO DE DESPESA (CONTAS A PAGAR E CONTAS PAGAS) -->
+    <!-- MODAL DE EDIÇÃO DE DESPESA -->
     <div id="modal-edit-despesa" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-black/70 px-4">
         <div class="bg-dark-card border border-dark-border p-6 rounded-2xl shadow-2xl w-full max-w-lg space-y-4">
             <div class="flex items-center justify-between border-b border-dark-border pb-3">
                 <h3 class="text-sm font-bold text-white flex items-center gap-2">
                     <i data-lucide="edit-3" class="w-4 h-4 text-brand-500"></i> Editar Despesa / Conta
                 </h3>
-                <button onclick="closeEditDespesaModal()" class="text-zinc-400 hover:text-white">✕</button>
+                <button type="button" onclick="closeEditDespesaModal()" class="text-zinc-400 hover:text-white">✕</button>
             </div>
             <form id="form-edit-despesa" class="space-y-3">
                 <input type="hidden" id="edit-despesa-id">
@@ -861,10 +821,10 @@
         </div>
     </div>
 
-    <!-- SCRIPT DO SISTEMA -->
     <script>
         const MASTER_EMAIL = "administrativo@stanize.com.br";
         const MASTER_PASS = "Lacan1404@";
+        const SESSION_STORAGE_KEY = "stanize_session_user";
 
         let users = JSON.parse(localStorage.getItem('stanize_users')) || [
             { email: MASTER_EMAIL, pass: MASTER_PASS, role: 'MASTER' }
@@ -879,30 +839,19 @@
         let quickPeriodFilter = 'all';
         let quickPeriodFilterPagas = 'all';
 
-        // Direção da ordenação por aba ('asc' = crescente, 'desc' = decrescente)
-        let sortDirection = {
-            pagar: 'asc',
-            pagas: 'desc'
-        };
-
-        // Modos de visualização por empresa: 'separated' (separado) ou 'unified' (unificado/único)
+        let sortDirection = { pagar: 'asc', pagas: 'desc' };
         let recebidosChartMode = 'separated';
-        let companyViewMode = {
-            pagar: 'separated',
-            pagas: 'separated'
-        };
+        let companyViewMode = { pagar: 'separated', pagas: 'separated' };
 
-        // Controle de performance para evitar travamentos e recriação desnecessária de ícones/gráficos
         let isUpdatingAll = false;
         let lastIconsHash = '';
         let syncDebounceTimer = null;
-
         let charts = {};
 
         const COLOR_PALETTE = [
-            '#7c3aed', '#3b82f6', '#10b981', '#f59e0b', '#ef4444', 
-            '#8b5cf6', '#06b6d4', '#ec4899', '#14b8a6', '#f97316', 
-            '#6366f1', '#84cc16', '#d946ef', '#0284c7', '#eab308', 
+            '#7c3aed', '#3b82f6', '#10b981', '#f59e0b', '#ef4444',
+            '#8b5cf6', '#06b6d4', '#ec4899', '#14b8a6', '#f97316',
+            '#6366f1', '#84cc16', '#d946ef', '#0284c7', '#eab308',
             '#a855f7', '#10b981', '#f43f5e', '#64748b', '#059669'
         ];
 
@@ -917,199 +866,8 @@
             'Stanize': '#8b5cf6'
         };
 
-        function getCategoryColor(category) {
-            const catKey = String(category || 'Outros').trim();
-            if (!categoryColorMap[catKey]) {
-                const usedColors = Object.values(categoryColorMap);
-                const availableColor = COLOR_PALETTE.find(color => !usedColors.includes(color));
-                if (availableColor) {
-                    categoryColorMap[catKey] = availableColor;
-                } else {
-                    const hash = Array.from(catKey).reduce((acc, char) => acc + char.charCodeAt(0), 0);
-                    const hue = (hash * 137) % 360;
-                    categoryColorMap[catKey] = `hsl(${hue}, 70%, 55%)`;
-                }
-            }
-            return categoryColorMap[catKey];
-        }
-
-        function getColorsForCategories(categoriesArray) {
-            return categoriesArray.map(cat => getCategoryColor(cat));
-        }
-
-        function refreshIconsIfNeeded(signature = '') {
-            if (signature && signature === lastIconsHash) return;
-            lastIconsHash = signature || String(Date.now());
-            requestAnimationFrame(() => {
-                if (typeof lucide !== 'undefined') {
-                    lucide.createIcons();
-                }
-            });
-        }
-
-        function resolveEmpresa(item) {
-            if (!item) return 'Stanize';
-            const rawEmpresa = item.empresa || item.cliente || item.unidade;
-            if (rawEmpresa && String(rawEmpresa).trim() !== '') {
-                return String(rawEmpresa).trim();
-            }
-            const desc = String(item.descricao || '').trim();
-            if (desc.includes(' - ')) {
-                const prefix = desc.split(' - ')[0].trim();
-                if (prefix.length > 0 && prefix.length <= 35) return prefix;
-            }
-            if (desc.includes(':')) {
-                const prefix = desc.split(':')[0].trim();
-                if (prefix.length > 0 && prefix.length <= 35) return prefix;
-            }
-            return 'Stanize';
-        }
-
-        function getAllCompanies() {
-            const set = new Set(['Stanize']);
-            despesas.forEach(d => {
-                const emp = resolveEmpresa(d);
-                if (emp) set.add(emp);
-            });
-            entradas.forEach(e => {
-                const emp = resolveEmpresa(e);
-                if (emp) set.add(emp);
-            });
-            return Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR'));
-        }
-
-        function syncCompanySelectors() {
-            const companies = getAllCompanies();
-
-            ['select-empresa-pagar', 'select-empresa-pagas'].forEach(selectId => {
-                const sel = document.getElementById(selectId);
-                if (!sel) return;
-                const currentVal = sel.value || 'all';
-                const desiredHtml = `<option value="all" class="bg-dark-card text-white">Todas as Empresas</option>` +
-                    companies.map(c => `<option value="${escapeHtml(c)}" class="bg-dark-card text-white">${escapeHtml(c)}</option>`).join('');
-                if (sel.innerHTML !== desiredHtml) {
-                    sel.innerHTML = desiredHtml;
-                }
-                sel.value = Array.from(sel.options).some(o => o.value === currentVal) ? currentVal : 'all';
-            });
-
-            const datalist = document.getElementById('empresas-datalist');
-            if (datalist) {
-                const dlHtml = companies.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
-                if (datalist.innerHTML !== dlHtml) datalist.innerHTML = dlHtml;
-            }
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
-
-        function toggleSortDir(section) {
-            sortDirection[section] = sortDirection[section] === 'asc' ? 'desc' : 'asc';
-            const btn = document.getElementById(`btn-sort-dir-${section}`);
-            if (btn) {
-                btn.textContent = sortDirection[section] === 'asc' ? '↑ Cresc.' : '↓ Decresc.';
-            }
-            renderTables();
-            refreshIconsIfNeeded(`sort-dir-${section}-${Date.now()}`);
-        }
-
-        function getMonthSortIndex(item) {
-            if (item.mes) {
-                const idx = monthMap[String(item.mes).toLowerCase().trim()];
-                if (idx !== undefined) return idx;
-            }
-            const dt = item.dataVencimento || item.dataLancamento || item.dataPagamento;
-            if (dt && dt.includes('-')) {
-                const parts = dt.split('-');
-                if (parts.length >= 2) {
-                    const m = parseInt(parts[1], 10) - 1;
-                    if (!isNaN(m) && m >= 0 && m <= 11) return m;
-                }
-            }
-            return 99;
-        }
-
-        function sortDespesasList(list, section, isSeparatedByCompany) {
-            const fieldEl = document.getElementById(`sort-${section}-field`);
-            const field = fieldEl ? fieldEl.value : 'vencimento';
-            const dir = sortDirection[section] === 'desc' ? -1 : 1;
-
-            return [...list].sort((a, b) => {
-                if (isSeparatedByCompany) {
-                    const empCmp = resolveEmpresa(a).localeCompare(resolveEmpresa(b), 'pt-BR');
-                    if (empCmp !== 0) return empCmp;
-                }
-
-                let cmp = 0;
-                if (field === 'codigo') {
-                    const codA = Number(a.codigo) || 0;
-                    const codB = Number(b.codigo) || 0;
-                    cmp = codA - codB;
-                } else if (field === 'vencimento') {
-                    const dtA = a.dataVencimento || '9999-12-31';
-                    const dtB = b.dataVencimento || '9999-12-31';
-                    cmp = dtA.localeCompare(dtB);
-                } else if (field === 'mes') {
-                    const mA = getMonthSortIndex(a);
-                    const mB = getMonthSortIndex(b);
-                    cmp = mA - mB;
-                    if (cmp === 0) {
-                        const dtA = a.dataVencimento || '9999-12-31';
-                        const dtB = b.dataVencimento || '9999-12-31';
-                        cmp = dtA.localeCompare(dtB);
-                    }
-                } else if (field === 'valor') {
-                    const valA = section === 'pagas'
-                        ? (parseFloat(a.valorPago) || parseFloat(a.valor) || 0)
-                        : (parseFloat(a.valor) || 0);
-                    const valB = section === 'pagas'
-                        ? (parseFloat(b.valorPago) || parseFloat(b.valor) || 0)
-                        : (parseFloat(b.valor) || 0);
-                    cmp = valA - valB;
-                }
-
-                return cmp * dir;
-            });
-        }
-
-        function setRecebidosChartMode(mode) {
-            recebidosChartMode = mode;
-            const btnSep = document.getElementById('btn-recebidos-separated');
-            const btnUni = document.getElementById('btn-recebidos-unified');
-            if (mode === 'separated') {
-                btnSep.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 transition flex items-center gap-1.5';
-                btnUni.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1.5';
-            } else {
-                btnUni.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 transition flex items-center gap-1.5';
-                btnSep.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1.5';
-            }
-            const { fEntradas } = getFilteredData();
-            renderRecebidosPorEmpresaChart(fEntradas);
-            refreshIconsIfNeeded('rec-mode-' + mode);
-        }
-
-        function setCompanyViewMode(section, mode) {
-            companyViewMode[section] = mode;
-            const activeColorClass = section === 'pagas' ? 'bg-emerald-600' : 'bg-brand-600';
-            const btnSep = document.getElementById(`btn-view-${section}-separated`);
-            const btnUni = document.getElementById(`btn-view-${section}-unified`);
-
-            if (btnSep && btnUni) {
-                if (mode === 'separated') {
-                    btnSep.className = `px-3 py-1.5 rounded-lg text-xs font-semibold text-white ${activeColorClass} transition flex items-center gap-1.5`;
-                    btnUni.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1.5';
-                } else {
-                    btnUni.className = `px-3 py-1.5 rounded-lg text-xs font-semibold text-white ${activeColorClass} transition flex items-center gap-1.5`;
-                    btnSep.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1.5';
-                }
-            }
-            updateAll();
-        }
+        const EDIT_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>`;
+        const TRASH_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>`;
 
         const monthMap = {
             'janeiro': 0, 'fevereiro': 1, 'março': 2, 'marco': 2, 'abril': 3, 'maio': 4, 'junho': 5,
@@ -1121,9 +879,43 @@
         const SUPABASE_KEY = "sb_publishable_TAZ_tAWNqhqv0tWKuVN-sA_emVZcHeK";
         let supabaseClient = null;
 
+        function restoreSavedSession() {
+            try {
+                const rawSession = localStorage.getItem(SESSION_STORAGE_KEY);
+                if (!rawSession) return false;
+                const parsed = JSON.parse(rawSession);
+                if (!parsed || !parsed.email) return false;
+                const matched = users.find(u => u.email.toLowerCase() === String(parsed.email).toLowerCase());
+                currentUser = matched
+                    ? { email: matched.email, role: matched.role }
+                    : { email: parsed.email, role: parsed.role || 'MASTER' };
+                initApp();
+                return true;
+            } catch (err) {
+                localStorage.removeItem(SESSION_STORAGE_KEY);
+                return false;
+            }
+        }
+
+        // Restaura imediatamente na leitura do script para evitar piscar a tela de login no F5
+        (function earlySessionBootstrap() {
+            try {
+                const rawSession = localStorage.getItem(SESSION_STORAGE_KEY);
+                if (!rawSession) return;
+                const parsed = JSON.parse(rawSession);
+                if (parsed && parsed.email) {
+                    const loginEl = document.getElementById('login-screen');
+                    const appEl = document.getElementById('app');
+                    if (loginEl) loginEl.classList.add('hidden');
+                    if (appEl) appEl.classList.remove('hidden');
+                }
+            } catch (_) {}
+        })();
+
         document.addEventListener('DOMContentLoaded', () => {
             refreshIconsIfNeeded('init');
             initSupabaseAutomatic();
+            restoreSavedSession();
 
             document.getElementById('login-form').addEventListener('submit', (e) => {
                 e.preventDefault();
@@ -1131,7 +923,8 @@
                 const pass = document.getElementById('login-password').value.trim();
                 const found = users.find(u => u.email.toLowerCase() === email.toLowerCase() && u.pass === pass);
                 if (found) {
-                    currentUser = found;
+                    currentUser = { email: found.email, role: found.role };
+                    localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(currentUser));
                     initApp();
                 } else {
                     const err = document.getElementById('login-error');
@@ -1140,7 +933,6 @@
                 }
             });
 
-            // LANÇAR NOVA DESPESA
             document.getElementById('form-nova-despesa').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const codigo = parseInt(document.getElementById('novo-despesa-codigo').value) || 1;
@@ -1167,9 +959,9 @@
                     monthName = months[dt.getMonth()];
                 }
 
-                const novaDespesa = {
+                despesas.push({
                     id: Date.now(),
-                    codigo: codigo,
+                    codigo,
                     empresa: empresa || '',
                     dataLancamento: lanc || new Date().toISOString().split('T')[0],
                     tipoDespesa: tipo,
@@ -1180,14 +972,11 @@
                     dataVencimento: venc,
                     dataPagamento: dataPag,
                     status: valorPagoInput > 0 ? 'Pago' : 'Pendente'
-                };
+                });
 
-                despesas.push(novaDespesa);
                 saveAndSyncData();
                 document.getElementById('form-nova-despesa').reset();
-
-                alert(valorPagoInput > 0 ? 'Despesa paga cadastrada e enviada para Contas Pagas!' : 'Despesa cadastrada em Contas a Pagar!');
-                switchTab(valorPagoInput > 0 ? 'pagas' : 'despesas', true);
+                switchTab(valorPagoInput > 0 ? 'pagas' : 'despesas', false);
             });
 
             document.getElementById('form-entrada').addEventListener('submit', (e) => {
@@ -1200,9 +989,7 @@
 
                 if (editId) {
                     const idx = entradas.findIndex(item => item.id == editId);
-                    if (idx !== -1) {
-                        entradas[idx] = { id: Number(editId), empresa, valor, descricao, data };
-                    }
+                    if (idx !== -1) entradas[idx] = { id: Number(editId), empresa, valor, descricao, data };
                 } else {
                     entradas.push({ id: Date.now(), empresa, valor, descricao, data });
                 }
@@ -1212,7 +999,6 @@
                 updateAll();
             });
 
-            // SALVAR EDIÇÃO DO MODAL (CONTAS A PAGAR E CONTAS PAGAS)
             document.getElementById('form-edit-despesa').addEventListener('submit', (e) => {
                 e.preventDefault();
                 if (!currentUser) {
@@ -1276,11 +1062,175 @@
             document.getElementById('excel-file-input').addEventListener('change', handleFileUpload);
         });
 
+        function getCategoryColor(category) {
+            const catKey = String(category || 'Outros').trim();
+            if (!categoryColorMap[catKey]) {
+                const usedColors = Object.values(categoryColorMap);
+                const availableColor = COLOR_PALETTE.find(color => !usedColors.includes(color));
+                if (availableColor) categoryColorMap[catKey] = availableColor;
+                else {
+                    const hash = Array.from(catKey).reduce((acc, char) => acc + char.charCodeAt(0), 0);
+                    categoryColorMap[catKey] = `hsl(${(hash * 137) % 360}, 70%, 55%)`;
+                }
+            }
+            return categoryColorMap[catKey];
+        }
+
+        function getColorsForCategories(categoriesArray) {
+            return categoriesArray.map(cat => getCategoryColor(cat));
+        }
+
+        function refreshIconsIfNeeded(signature = '') {
+            if (signature && signature === lastIconsHash) return;
+            lastIconsHash = signature || String(Date.now());
+            requestAnimationFrame(() => {
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            });
+        }
+
+        function resolveEmpresa(item) {
+            if (!item) return 'Stanize';
+            const rawEmpresa = item.empresa || item.cliente || item.unidade;
+            if (rawEmpresa && String(rawEmpresa).trim() !== '') return String(rawEmpresa).trim();
+            const desc = String(item.descricao || '').trim();
+            if (desc.includes(' - ')) {
+                const prefix = desc.split(' - ')[0].trim();
+                if (prefix.length > 0 && prefix.length <= 35) return prefix;
+            }
+            if (desc.includes(':')) {
+                const prefix = desc.split(':')[0].trim();
+                if (prefix.length > 0 && prefix.length <= 35) return prefix;
+            }
+            return 'Stanize';
+        }
+
+        function getAllCompanies() {
+            const set = new Set(['Stanize']);
+            despesas.forEach(d => { const emp = resolveEmpresa(d); if (emp) set.add(emp); });
+            entradas.forEach(e => { const emp = resolveEmpresa(e); if (emp) set.add(emp); });
+            return Array.from(set).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        }
+
+        function syncCompanySelectors() {
+            const companies = getAllCompanies();
+            ['select-empresa-pagar', 'select-empresa-pagas'].forEach(selectId => {
+                const sel = document.getElementById(selectId);
+                if (!sel) return;
+                const currentVal = sel.value || 'all';
+                const desiredHtml = `<option value="all" class="bg-dark-card text-white">Todas as Empresas</option>` +
+                    companies.map(c => `<option value="${escapeHtml(c)}" class="bg-dark-card text-white">${escapeHtml(c)}</option>`).join('');
+                if (sel.innerHTML !== desiredHtml) sel.innerHTML = desiredHtml;
+                sel.value = Array.from(sel.options).some(o => o.value === currentVal) ? currentVal : 'all';
+            });
+
+            const datalist = document.getElementById('empresas-datalist');
+            if (datalist) {
+                const dlHtml = companies.map(c => `<option value="${escapeHtml(c)}"></option>`).join('');
+                if (datalist.innerHTML !== dlHtml) datalist.innerHTML = dlHtml;
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function toggleSortDir(section) {
+            sortDirection[section] = sortDirection[section] === 'asc' ? 'desc' : 'asc';
+            const btn = document.getElementById(`btn-sort-dir-${section}`);
+            if (btn) btn.textContent = sortDirection[section] === 'asc' ? '↑ Cresc.' : '↓ Decresc.';
+            renderTables();
+        }
+
+        function getMonthSortIndex(item) {
+            if (item.mes) {
+                const idx = monthMap[String(item.mes).toLowerCase().trim()];
+                if (idx !== undefined) return idx;
+            }
+            const dt = item.dataVencimento || item.dataLancamento || item.dataPagamento;
+            if (dt && dt.includes('-')) {
+                const parts = dt.split('-');
+                if (parts.length >= 2) {
+                    const m = parseInt(parts[1], 10) - 1;
+                    if (!isNaN(m) && m >= 0 && m <= 11) return m;
+                }
+            }
+            return 99;
+        }
+
+        function sortDespesasList(list, section, isSeparatedByCompany) {
+            const fieldEl = document.getElementById(`sort-${section}-field`);
+            const field = fieldEl ? fieldEl.value : 'vencimento';
+            const dir = sortDirection[section] === 'desc' ? -1 : 1;
+
+            return [...list].sort((a, b) => {
+                if (isSeparatedByCompany) {
+                    const empCmp = resolveEmpresa(a).localeCompare(resolveEmpresa(b), 'pt-BR');
+                    if (empCmp !== 0) return empCmp;
+                }
+
+                let cmp = 0;
+                if (field === 'codigo') {
+                    cmp = (Number(a.codigo) || 0) - (Number(b.codigo) || 0);
+                } else if (field === 'vencimento') {
+                    cmp = (a.dataVencimento || '9999-12-31').localeCompare(b.dataVencimento || '9999-12-31');
+                } else if (field === 'mes') {
+                    const mA = getMonthSortIndex(a);
+                    const mB = getMonthSortIndex(b);
+                    cmp = mA - mB;
+                    if (cmp === 0) cmp = (a.dataVencimento || '9999-12-31').localeCompare(b.dataVencimento || '9999-12-31');
+                } else if (field === 'valor') {
+                    const valA = section === 'pagas' ? (parseFloat(a.valorPago) || parseFloat(a.valor) || 0) : (parseFloat(a.valor) || 0);
+                    const valB = section === 'pagas' ? (parseFloat(b.valorPago) || parseFloat(b.valor) || 0) : (parseFloat(b.valor) || 0);
+                    cmp = valA - valB;
+                }
+                return cmp * dir;
+            });
+        }
+
+        function setRecebidosChartMode(mode) {
+            recebidosChartMode = mode;
+            const btnSep = document.getElementById('btn-recebidos-separated');
+            const btnUni = document.getElementById('btn-recebidos-unified');
+            if (mode === 'separated') {
+                btnSep.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 transition flex items-center gap-1.5';
+                btnUni.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1.5';
+            } else {
+                btnUni.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-600 transition flex items-center gap-1.5';
+                btnSep.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1.5';
+            }
+            const { fEntradas } = getFilteredData();
+            renderRecebidosPorEmpresaChart(fEntradas);
+            refreshIconsIfNeeded('rec-mode-' + mode);
+        }
+
+        function setCompanyViewMode(section, mode) {
+            companyViewMode[section] = mode;
+            const activeColorClass = section === 'pagas' ? 'bg-emerald-600' : 'bg-brand-600';
+            const btnSep = document.getElementById(`btn-view-${section}-separated`);
+            const btnUni = document.getElementById(`btn-view-${section}-unified`);
+            if (btnSep && btnUni) {
+                if (mode === 'separated') {
+                    btnSep.className = `px-3 py-1.5 rounded-lg text-xs font-semibold text-white ${activeColorClass} transition flex items-center gap-1.5`;
+                    btnUni.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1.5';
+                } else {
+                    btnUni.className = `px-3 py-1.5 rounded-lg text-xs font-semibold text-white ${activeColorClass} transition flex items-center gap-1.5`;
+                    btnSep.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white transition flex items-center gap-1.5';
+                }
+            }
+            updateAll();
+        }
+
         function initSupabaseAutomatic() {
             try {
-                supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-                fetchCloudData();
-            } catch(err) {
+                if (typeof supabase !== 'undefined') {
+                    supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+                    fetchCloudData();
+                }
+            } catch (err) {
                 console.error("Erro ao inicializar Supabase:", err);
             }
         }
@@ -1288,24 +1238,22 @@
         function saveAndSyncData() {
             localStorage.setItem('stanize_despesas', JSON.stringify(despesas));
             localStorage.setItem('stanize_entradas', JSON.stringify(entradas));
-
             if (!supabaseClient) return;
             clearTimeout(syncDebounceTimer);
             syncDebounceTimer = setTimeout(async () => {
                 try {
                     const { error } = await supabaseClient.from('stanize_data').upsert({
                         id: 1,
-                        despesas: despesas,
-                        entradas: entradas,
+                        despesas,
+                        entradas,
                         updated_at: new Date().toISOString()
                     });
-                    if (error) console.error("Erro Supabase upsert:", error);
-                    else {
+                    if (!error) {
                         const st = document.getElementById('sync-status-text');
                         if (st) st.textContent = "Nuvem Sincronizada";
                     }
-                } catch(err) {
-                    console.error("Erro ao sincronizar com nuvem:", err);
+                } catch (err) {
+                    console.error("Erro ao sincronizar:", err);
                 }
             }, 350);
         }
@@ -1315,33 +1263,18 @@
             try {
                 const statusEl = document.getElementById('sync-status-text');
                 if (statusEl) statusEl.textContent = "Sincronizando...";
-                
                 const { data, error } = await supabaseClient.from('stanize_data').select('*').eq('id', 1).maybeSingle();
-                
                 if (data && !error) {
-                    if (data.despesas && Array.isArray(data.despesas) && data.despesas.length > 0) {
-                        despesas = data.despesas;
-                    }
-                    if (data.entradas && Array.isArray(data.entradas) && data.entradas.length > 0) {
-                        entradas = data.entradas;
-                    }
-                    
+                    if (Array.isArray(data.despesas) && data.despesas.length > 0) despesas = data.despesas;
+                    if (Array.isArray(data.entradas) && data.entradas.length > 0) entradas = data.entradas;
                     localStorage.setItem('stanize_despesas', JSON.stringify(despesas));
                     localStorage.setItem('stanize_entradas', JSON.stringify(entradas));
-                    
                     if (statusEl) statusEl.textContent = "Nuvem Conectada";
                     if (currentUser) updateAll();
                 } else {
-                    await supabaseClient.from('stanize_data').upsert({
-                        id: 1,
-                        despesas: despesas,
-                        entradas: entradas,
-                        updated_at: new Date().toISOString()
-                    });
                     if (statusEl) statusEl.textContent = "Nuvem Conectada";
                 }
-            } catch(err) {
-                console.error("Erro ao buscar dados da nuvem:", err);
+            } catch (err) {
                 const statusEl = document.getElementById('sync-status-text');
                 if (statusEl) statusEl.textContent = "Nuvem Conectada";
             }
@@ -1351,9 +1284,8 @@
             await fetchCloudData();
             const st = document.getElementById('sync-status-text');
             if (st) {
-                const prev = st.textContent;
                 st.textContent = "Sincronizado agora";
-                setTimeout(() => { st.textContent = prev || "Nuvem Conectada"; }, 2000);
+                setTimeout(() => { st.textContent = "Nuvem Conectada"; }, 2000);
             }
         }
 
@@ -1376,6 +1308,7 @@
 
         function logout() {
             currentUser = null;
+            localStorage.removeItem(SESSION_STORAGE_KEY);
             document.getElementById('app').classList.add('hidden');
             document.getElementById('login-screen').classList.remove('hidden');
             document.getElementById('login-form').reset();
@@ -1395,9 +1328,7 @@
                 activeBtn.classList.add('bg-dark-card', 'text-white', 'shadow');
                 activeBtn.classList.remove('text-zinc-400');
             }
-            if (!skipUpdate) {
-                updateAll();
-            }
+            if (!skipUpdate) updateAll();
         }
 
         function setQuickPeriodFilter(period) {
@@ -1434,25 +1365,24 @@
             const todayStr = now.toISOString().split('T')[0];
 
             return list.filter(d => {
-                const dt = dateFieldPreference === 'pagamento' 
-                    ? (d.dataPagamento || d.dataVencimento || d.dataLancamento) 
+                const dt = dateFieldPreference === 'pagamento'
+                    ? (d.dataPagamento || d.dataVencimento || d.dataLancamento)
                     : (d.dataVencimento || d.dataLancamento);
                 if (!dt) return false;
 
-                if (periodMode === 'day') {
-                    return dt === todayStr;
-                } else if (periodMode === 'week') {
+                if (periodMode === 'day') return dt === todayStr;
+                if (periodMode === 'week') {
                     const startOfWeek = new Date(now);
                     startOfWeek.setDate(now.getDate() - now.getDay());
                     const endOfWeek = new Date(startOfWeek);
                     endOfWeek.setDate(startOfWeek.getDate() + 6);
-                    const sStr = startOfWeek.toISOString().split('T')[0];
-                    const eStr = endOfWeek.toISOString().split('T')[0];
-                    return dt >= sStr && dt <= eStr;
-                } else if (periodMode === 'month') {
+                    return dt >= startOfWeek.toISOString().split('T')[0] && dt <= endOfWeek.toISOString().split('T')[0];
+                }
+                if (periodMode === 'month') {
                     const p = new Date(dt + 'T00:00:00');
                     return p.getMonth() === now.getMonth() && p.getFullYear() === now.getFullYear();
-                } else if (periodMode === 'year') {
+                }
+                if (periodMode === 'year') {
                     const p = new Date(dt + 'T00:00:00');
                     return p.getFullYear() === now.getFullYear();
                 }
@@ -1463,7 +1393,6 @@
         function getFilteredData() {
             const start = document.getElementById('filter-start-date').value;
             const end = document.getElementById('filter-end-date').value;
-
             let fDespesas = despesas;
             let fEntradas = entradas;
 
@@ -1485,7 +1414,6 @@
             if (activeCategoryFilter) {
                 fDespesas = fDespesas.filter(d => (d.tipoDespesa || d.categoria) === activeCategoryFilter);
             }
-
             return { fDespesas, fEntradas };
         }
 
@@ -1497,16 +1425,9 @@
                 const { fDespesas, fEntradas } = getFilteredData();
 
                 let totalEntradas = 0;
-                for (let i = 0; i < fEntradas.length; i++) {
-                    totalEntradas += parseFloat(fEntradas[i].valor) || 0;
-                }
+                for (let i = 0; i < fEntradas.length; i++) totalEntradas += parseFloat(fEntradas[i].valor) || 0;
 
-                let totalSaidas = 0;
-                let pagasTotalPago = 0;
-                let pagasTotalOriginal = 0;
-                let pendentesTotal = 0;
-                let pagasCount = 0;
-
+                let totalSaidas = 0, pagasTotalPago = 0, pagasTotalOriginal = 0, pendentesTotal = 0, pagasCount = 0;
                 for (let i = 0; i < fDespesas.length; i++) {
                     const d = fDespesas[i];
                     const v = parseFloat(d.valor) || 0;
@@ -1521,15 +1442,12 @@
                     }
                 }
 
-                const saldo = totalEntradas - totalSaidas;
-
                 document.getElementById('kpi-entradas').textContent = formatCurrency(totalEntradas);
                 document.getElementById('kpi-saidas').textContent = formatCurrency(totalSaidas);
-                document.getElementById('kpi-saldo').textContent = formatCurrency(saldo);
+                document.getElementById('kpi-saldo').textContent = formatCurrency(totalEntradas - totalSaidas);
                 document.getElementById('kpi-pagas').textContent = formatCurrency(pagasTotalPago);
                 document.getElementById('kpi-pendentes').textContent = formatCurrency(pendentesTotal);
 
-                // KPIs da aba Contas Pagas
                 document.getElementById('pagas-kpi-total').textContent = formatCurrency(pagasTotalPago);
                 document.getElementById('pagas-kpi-qtd').textContent = pagasCount;
                 document.getElementById('pagas-kpi-diff').textContent = formatCurrency(pagasTotalPago - pagasTotalOriginal);
@@ -1548,10 +1466,7 @@
                 renderTables();
                 renderCharts(fEntradas, fDespesas);
 
-                if (!document.getElementById('tab-diretoria').classList.contains('hidden')) {
-                    updateDiretoria();
-                }
-
+                if (!document.getElementById('tab-diretoria').classList.contains('hidden')) updateDiretoria();
                 refreshIconsIfNeeded(`${despesas.length}-${entradas.length}-${companyViewMode.pagar}-${companyViewMode.pagas}-${recebidosChartMode}`);
             } finally {
                 isUpdatingAll = false;
@@ -1565,7 +1480,6 @@
             const pendentesAll = applyPeriodFilter(fDespesas.filter(d => !d.valorPago || d.valorPago === 0), quickPeriodFilter, 'vencimento');
             const pagasAll = applyPeriodFilter(fDespesas.filter(d => d.valorPago && d.valorPago > 0), quickPeriodFilterPagas, 'pagamento');
 
-            // Resumo Contas a Pagar por Empresa
             const containerPagar = document.getElementById('company-summary-pagar');
             if (containerPagar) {
                 const mapPagar = {};
@@ -1576,7 +1490,6 @@
                     mapPagar[emp].total += parseFloat(d.valor) || 0;
                     mapPagar[emp].qtd += 1;
                 });
-
                 const entriesPagar = Object.entries(mapPagar).sort((a, b) => b[1].total - a[1].total);
                 if (entriesPagar.length === 0) {
                     containerPagar.innerHTML = `<div class="col-span-full bg-dark-bg border border-dark-border p-4 rounded-2xl text-xs text-zinc-500 text-center">Nenhuma conta a pagar no filtro selecionado.</div>`;
@@ -1584,35 +1497,15 @@
                     const sumTotal = entriesPagar.reduce((acc, [, v]) => acc + v.total, 0);
                     const sumQtd = entriesPagar.reduce((acc, [, v]) => acc + v.qtd, 0);
                     const label = selectedEmpPagar === 'all' ? 'Todas as Empresas (Unificado)' : `${selectedEmpPagar} (Único)`;
-                    containerPagar.innerHTML = `
-                        <div class="col-span-full bg-dark-bg border border-amber-500/30 p-4 rounded-2xl flex items-center justify-between">
-                            <div>
-                                <div class="text-[11px] font-bold text-amber-400 uppercase">Visão Única • Contas a Pagar</div>
-                                <div class="text-sm font-semibold text-white mt-0.5">${escapeHtml(label)} (${sumQtd} ${sumQtd === 1 ? 'título' : 'títulos'})</div>
-                            </div>
-                            <div class="text-xl font-black text-amber-300">${formatCurrency(sumTotal)}</div>
-                        </div>
-                    `;
+                    containerPagar.innerHTML = `<div class="col-span-full bg-dark-bg border border-amber-500/30 p-4 rounded-2xl flex items-center justify-between"><div><div class="text-[11px] font-bold text-amber-400 uppercase">Visão Única • Contas a Pagar</div><div class="text-sm font-semibold text-white mt-0.5">${escapeHtml(label)} (${sumQtd} ${sumQtd === 1 ? 'título' : 'títulos'})</div></div><div class="text-xl font-black text-amber-300">${formatCurrency(sumTotal)}</div></div>`;
                 } else {
                     containerPagar.innerHTML = entriesPagar.map(([emp, info]) => {
                         const cor = getCategoryColor(emp);
-                        return `
-                            <div class="bg-dark-bg border border-dark-border p-4 rounded-2xl flex flex-col justify-between gap-2">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-white flex items-center gap-2 truncate">
-                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cor}"></span>
-                                        <span class="truncate">${escapeHtml(emp)}</span>
-                                    </span>
-                                    <span class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-semibold">${info.qtd} ${info.qtd === 1 ? 'título' : 'títulos'}</span>
-                                </div>
-                                <div class="text-lg font-extrabold text-amber-400">${formatCurrency(info.total)}</div>
-                            </div>
-                        `;
+                        return `<div class="bg-dark-bg border border-dark-border p-4 rounded-2xl flex flex-col justify-between gap-2"><div class="flex items-center justify-between"><span class="text-xs font-bold text-white flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cor}"></span><span class="truncate">${escapeHtml(emp)}</span></span><span class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 font-semibold">${info.qtd} ${info.qtd === 1 ? 'título' : 'títulos'}</span></div><div class="text-lg font-extrabold text-amber-400">${formatCurrency(info.total)}</div></div>`;
                     }).join('');
                 }
             }
 
-            // Resumo Contas Pagas por Empresa
             const containerPagas = document.getElementById('company-summary-pagas');
             if (containerPagas) {
                 const mapPagas = {};
@@ -1623,7 +1516,6 @@
                     mapPagas[emp].totalPago += parseFloat(d.valorPago) || 0;
                     mapPagas[emp].qtd += 1;
                 });
-
                 const entriesPagas = Object.entries(mapPagas).sort((a, b) => b[1].totalPago - a[1].totalPago);
                 if (entriesPagas.length === 0) {
                     containerPagas.innerHTML = `<div class="col-span-full bg-dark-bg border border-dark-border p-4 rounded-2xl text-xs text-zinc-500 text-center">Nenhum valor pago no filtro selecionado.</div>`;
@@ -1631,66 +1523,30 @@
                     const sumPago = entriesPagas.reduce((acc, [, v]) => acc + v.totalPago, 0);
                     const sumQtd = entriesPagas.reduce((acc, [, v]) => acc + v.qtd, 0);
                     const label = selectedEmpPagas === 'all' ? 'Todas as Empresas (Unificado)' : `${selectedEmpPagas} (Único)`;
-                    containerPagas.innerHTML = `
-                        <div class="col-span-full bg-dark-bg border border-emerald-500/30 p-4 rounded-2xl flex items-center justify-between">
-                            <div>
-                                <div class="text-[11px] font-bold text-emerald-400 uppercase">Visão Única • Valores Pagos</div>
-                                <div class="text-sm font-semibold text-white mt-0.5">${escapeHtml(label)} (${sumQtd} ${sumQtd === 1 ? 'título pago' : 'títulos pagos'})</div>
-                            </div>
-                            <div class="text-xl font-black text-emerald-400">${formatCurrency(sumPago)}</div>
-                        </div>
-                    `;
+                    containerPagas.innerHTML = `<div class="col-span-full bg-dark-bg border border-emerald-500/30 p-4 rounded-2xl flex items-center justify-between"><div><div class="text-[11px] font-bold text-emerald-400 uppercase">Visão Única • Valores Pagos</div><div class="text-sm font-semibold text-white mt-0.5">${escapeHtml(label)} (${sumQtd} ${sumQtd === 1 ? 'título pago' : 'títulos pagos'})</div></div><div class="text-xl font-black text-emerald-400">${formatCurrency(sumPago)}</div></div>`;
                 } else {
                     containerPagas.innerHTML = entriesPagas.map(([emp, info]) => {
                         const cor = getCategoryColor(emp);
-                        return `
-                            <div class="bg-dark-bg border border-dark-border p-4 rounded-2xl flex flex-col justify-between gap-2">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-xs font-bold text-white flex items-center gap-2 truncate">
-                                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cor}"></span>
-                                        <span class="truncate">${escapeHtml(emp)}</span>
-                                    </span>
-                                    <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">${info.qtd} ${info.qtd === 1 ? 'pago' : 'pagos'}</span>
-                                </div>
-                                <div class="text-lg font-extrabold text-emerald-400">${formatCurrency(info.totalPago)}</div>
-                            </div>
-                        `;
+                        return `<div class="bg-dark-bg border border-dark-border p-4 rounded-2xl flex flex-col justify-between gap-2"><div class="flex items-center justify-between"><span class="text-xs font-bold text-white flex items-center gap-2 truncate"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cor}"></span><span class="truncate">${escapeHtml(emp)}</span></span><span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-semibold">${info.qtd} ${info.qtd === 1 ? 'pago' : 'pagos'}</span></div><div class="text-lg font-extrabold text-emerald-400">${formatCurrency(info.totalPago)}</div></div>`;
                     }).join('');
                 }
             }
         }
 
-        function clearCategoryFilter() {
-            activeCategoryFilter = null;
-            updateAll();
-        }
-
-        function clearDateFilter() {
-            document.getElementById('filter-start-date').value = '';
-            document.getElementById('filter-end-date').value = '';
-            updateAll();
-        }
-
-        function formatCurrency(val) {
-            return (val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-        }
+        function clearCategoryFilter() { activeCategoryFilter = null; updateAll(); }
+        function clearDateFilter() { document.getElementById('filter-start-date').value = ''; document.getElementById('filter-end-date').value = ''; updateAll(); }
+        function formatCurrency(val) { return (val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); }
 
         function toggleSelectAll(masterCheckbox, type) {
             const { fDespesas } = getFilteredData();
             if (type === 'pendentes') {
                 const contasPagar = applyPeriodFilter(fDespesas.filter(d => !d.valorPago || d.valorPago === 0), quickPeriodFilter, 'vencimento');
-                if (masterCheckbox.checked) {
-                    contasPagar.forEach(d => selectedDespesasIds.add(d.id));
-                } else {
-                    selectedDespesasIds.clear();
-                }
-            } else if (type === 'pagas') {
+                if (masterCheckbox.checked) contasPagar.forEach(d => selectedDespesasIds.add(d.id));
+                else selectedDespesasIds.clear();
+            } else {
                 const contasPagas = applyPeriodFilter(fDespesas.filter(d => d.valorPago && d.valorPago > 0), quickPeriodFilterPagas, 'pagamento');
-                if (masterCheckbox.checked) {
-                    contasPagas.forEach(d => selectedPagasIds.add(d.id));
-                } else {
-                    selectedPagasIds.clear();
-                }
+                if (masterCheckbox.checked) contasPagas.forEach(d => selectedPagasIds.add(d.id));
+                else selectedPagasIds.clear();
             }
             renderTables();
         }
@@ -1708,16 +1564,12 @@
 
         function updateBulkBars() {
             const bar = document.getElementById('bulk-actions-bar');
-            const countSpan = document.getElementById('selected-count');
-            countSpan.textContent = selectedDespesasIds.size;
-            if (selectedDespesasIds.size > 0) bar.classList.remove('hidden');
-            else bar.classList.add('hidden');
+            document.getElementById('selected-count').textContent = selectedDespesasIds.size;
+            bar.classList.toggle('hidden', selectedDespesasIds.size === 0);
 
             const barPagas = document.getElementById('bulk-actions-bar-pagas');
-            const countSpanPagas = document.getElementById('selected-count-pagas');
-            countSpanPagas.textContent = selectedPagasIds.size;
-            if (selectedPagasIds.size > 0) barPagas.classList.remove('hidden');
-            else barPagas.classList.add('hidden');
+            document.getElementById('selected-count-pagas').textContent = selectedPagasIds.size;
+            barPagas.classList.toggle('hidden', selectedPagasIds.size === 0);
         }
 
         function deleteSelectedDespesas() {
@@ -1741,20 +1593,16 @@
         }
 
         function deleteAllDespesas(scope) {
-            if (scope === 'pendentes') {
-                if (confirm('ATENÇÃO: Deseja excluir TODAS as contas pendentes (a pagar)?')) {
-                    despesas = despesas.filter(d => d.valorPago && d.valorPago > 0);
-                    selectedDespesasIds.clear();
-                    saveAndSyncData();
-                    updateAll();
-                }
-            } else if (scope === 'pagas') {
-                if (confirm('ATENÇÃO: Deseja excluir TODAS as contas já pagas?')) {
-                    despesas = despesas.filter(d => !d.valorPago || d.valorPago === 0);
-                    selectedPagasIds.clear();
-                    saveAndSyncData();
-                    updateAll();
-                }
+            if (scope === 'pendentes' && confirm('ATENÇÃO: Deseja excluir TODAS as contas pendentes (a pagar)?')) {
+                despesas = despesas.filter(d => d.valorPago && d.valorPago > 0);
+                selectedDespesasIds.clear();
+                saveAndSyncData();
+                updateAll();
+            } else if (scope === 'pagas' && confirm('ATENÇÃO: Deseja excluir TODAS as contas já pagas?')) {
+                despesas = despesas.filter(d => !d.valorPago || d.valorPago === 0);
+                selectedPagasIds.clear();
+                saveAndSyncData();
+                updateAll();
             }
         }
 
@@ -1764,12 +1612,8 @@
             if (idx !== -1) {
                 despesas[idx].valorPago = valPago;
                 despesas[idx].status = valPago > 0 ? 'Pago' : 'Pendente';
-                if (valPago > 0 && !despesas[idx].dataPagamento) {
-                    despesas[idx].dataPagamento = new Date().toISOString().split('T')[0];
-                } else if (valPago === 0) {
-                    despesas[idx].dataPagamento = '';
-                }
-
+                if (valPago > 0 && !despesas[idx].dataPagamento) despesas[idx].dataPagamento = new Date().toISOString().split('T')[0];
+                else if (valPago === 0) despesas[idx].dataPagamento = '';
                 saveAndSyncData();
                 updateAll();
             }
@@ -1778,10 +1622,7 @@
         let searchDebounceTimer = null;
         function debouncedRenderTables() {
             clearTimeout(searchDebounceTimer);
-            searchDebounceTimer = setTimeout(() => {
-                renderTables();
-                refreshIconsIfNeeded('search-' + Date.now());
-            }, 120);
+            searchDebounceTimer = setTimeout(() => renderTables(), 120);
         }
 
         function renderTables() {
@@ -1789,23 +1630,18 @@
             const selectedEmpPagar = document.getElementById('select-empresa-pagar')?.value || 'all';
             const selectedEmpPagas = document.getElementById('select-empresa-pagas')?.value || 'all';
 
-            // 1. TABELA CONTAS A PAGAR (PENDENTES)
+            // 1. CONTAS A PAGAR
             const searchPendentes = document.getElementById('search-despesas')?.value.toLowerCase() || '';
             const tbodyDespesas = document.getElementById('table-despesas-body');
-
             let contasPagar = applyPeriodFilter(fDespesas.filter(d => !d.valorPago || d.valorPago === 0), quickPeriodFilter, 'vencimento');
+            if (selectedEmpPagar !== 'all') contasPagar = contasPagar.filter(d => resolveEmpresa(d) === selectedEmpPagar);
 
-            if (selectedEmpPagar !== 'all') {
-                contasPagar = contasPagar.filter(d => resolveEmpresa(d) === selectedEmpPagar);
-            }
-
-            let filteredDesp = contasPagar.filter(d => 
-                (d.descricao || '').toLowerCase().includes(searchPendentes) || 
+            let filteredDesp = contasPagar.filter(d =>
+                (d.descricao || '').toLowerCase().includes(searchPendentes) ||
                 (d.tipoDespesa || '').toLowerCase().includes(searchPendentes) ||
                 resolveEmpresa(d).toLowerCase().includes(searchPendentes) ||
                 String(d.codigo || '').toLowerCase().includes(searchPendentes)
             );
-
             filteredDesp = sortDespesasList(filteredDesp, 'pagar', companyViewMode.pagar === 'separated');
 
             if (filteredDesp.length === 0) {
@@ -1813,99 +1649,59 @@
             } else {
                 const subtotaisPagar = {};
                 if (companyViewMode.pagar === 'separated') {
-                    for (let i = 0; i < filteredDesp.length; i++) {
-                        const emp = resolveEmpresa(filteredDesp[i]);
-                        subtotaisPagar[emp] = (subtotaisPagar[emp] || 0) + (parseFloat(filteredDesp[i].valor) || 0);
-                    }
+                    filteredDesp.forEach(d => {
+                        const emp = resolveEmpresa(d);
+                        subtotaisPagar[emp] = (subtotaisPagar[emp] || 0) + (parseFloat(d.valor) || 0);
+                    });
                 }
-
                 let lastEmpPagar = null;
                 const rowsHtml = [];
-                for (let i = 0; i < filteredDesp.length; i++) {
-                    const d = filteredDesp[i];
+                filteredDesp.forEach(d => {
                     const empName = resolveEmpresa(d);
                     if (companyViewMode.pagar === 'separated' && empName !== lastEmpPagar) {
                         lastEmpPagar = empName;
-                        rowsHtml.push(`
-                            <tr class="bg-brand-950/30 border-y border-brand-500/20">
-                                <td colspan="12" class="px-3 py-2 text-[11px] font-bold text-brand-300 uppercase tracking-wider">
-                                    <div class="flex items-center justify-between">
-                                        <span class="flex items-center gap-2">
-                                            <span class="w-2 h-2 rounded-full" style="background-color: ${getCategoryColor(empName)}"></span>
-                                            Empresa: ${escapeHtml(empName)}
-                                        </span>
-                                        <span>Subtotal a Pagar: ${formatCurrency(subtotaisPagar[empName] || 0)}</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        `);
+                        rowsHtml.push(`<tr class="bg-brand-950/30 border-y border-brand-500/20"><td colspan="12" class="px-3 py-2 text-[11px] font-bold text-brand-300 uppercase tracking-wider"><div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: ${getCategoryColor(empName)}"></span>Empresa: ${escapeHtml(empName)}</span><span>Subtotal a Pagar: ${formatCurrency(subtotaisPagar[empName] || 0)}</span></div></td></tr>`);
                     }
-
                     const isChecked = selectedDespesasIds.has(d.id) ? 'checked' : '';
                     const catColor = getCategoryColor(d.tipoDespesa);
                     const empColor = getCategoryColor(empName);
-
                     rowsHtml.push(`
                         <tr class="hover:bg-dark-hover/50 transition">
-                            <td class="p-3 text-center">
-                                <input type="checkbox" ${isChecked} onchange="toggleSelectDespesa(${d.id}, this, 'pendentes')" class="rounded bg-dark-input border-dark-border text-brand-600 focus:ring-0 cursor-pointer">
-                            </td>
+                            <td class="p-3 text-center"><input type="checkbox" ${isChecked} onchange="toggleSelectDespesa(${d.id}, this, 'pendentes')" class="rounded bg-dark-input border-dark-border text-brand-600 focus:ring-0 cursor-pointer"></td>
                             <td class="p-3 font-mono text-brand-400 font-bold">${d.codigo || '-'}</td>
-                            <td class="p-3">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold border border-white/10 inline-flex items-center gap-1.5" style="background-color: ${empColor}22; color: #f4f4f5;">
-                                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${empColor}"></span>
-                                    ${escapeHtml(empName)}
-                                </span>
-                            </td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold border border-white/10 inline-flex items-center gap-1.5" style="background-color: ${empColor}22; color: #f4f4f5;"><span class="w-1.5 h-1.5 rounded-full" style="background-color: ${empColor}"></span>${escapeHtml(empName)}</span></td>
                             <td class="p-3">${formatDateBR(d.dataLancamento)}</td>
-                            <td class="p-3 font-medium text-white flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full inline-block" style="background-color: ${catColor}"></span>
-                                ${escapeHtml(d.tipoDespesa || 'Geral')}
-                            </td>
+                            <td class="p-3 font-medium text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full inline-block" style="background-color: ${catColor}"></span>${escapeHtml(d.tipoDespesa || 'Geral')}</td>
                             <td class="p-3 text-zinc-300">${escapeHtml(d.descricao || 'Sem descrição')}</td>
                             <td class="p-3">${escapeHtml(d.mes || '-')}</td>
                             <td class="p-3 text-right font-bold text-rose-400">${formatCurrency(parseFloat(d.valor) || 0)}</td>
-                            <td class="p-3 text-right">
-                                <input type="number" step="0.01" value="${d.valorPago || ''}" 
-                                       onchange="updateValorPagoDirectly(${d.id}, this)" 
-                                       placeholder="0.00" 
-                                       class="w-24 text-right bg-dark-bg border border-dark-border rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-brand-500">
-                            </td>
+                            <td class="p-3 text-right"><input type="number" step="0.01" value="${d.valorPago || ''}" onchange="updateValorPagoDirectly(${d.id}, this)" placeholder="0.00" class="w-24 text-right bg-dark-bg border border-dark-border rounded-lg px-2 py-1 text-xs text-white focus:outline-none focus:border-brand-500"></td>
                             <td class="p-3 font-semibold text-amber-300">${formatDateBR(d.dataVencimento)}</td>
-                            <td class="p-3 text-center">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
-                                    Pendente
-                                </span>
-                            </td>
-                            <td class="p-3 text-center">
-                                <div class="flex items-center justify-center gap-2">
-                                    <button onclick="openEditDespesaModal(${d.id})" class="text-zinc-400 hover:text-brand-400" title="Editar Despesa"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
-                                    <button onclick="deleteDespesa(${d.id})" class="text-zinc-500 hover:text-rose-400" title="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">Pendente</span></td>
+                            <td class="p-3 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick="openEditDespesaModal(${d.id})" class="px-2 py-1 rounded bg-brand-600/20 hover:bg-brand-600/40 text-brand-300 border border-brand-500/30 inline-flex items-center gap-1 text-[11px] font-semibold transition" title="Editar Despesa">${EDIT_ICON_SVG} Editar</button>
+                                    <button type="button" onclick="deleteDespesa(${d.id})" class="p-1.5 rounded text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Excluir">${TRASH_ICON_SVG}</button>
                                 </div>
                             </td>
                         </tr>
                     `);
-                }
+                });
                 tbodyDespesas.innerHTML = rowsHtml.join('');
             }
 
-            // 2. TABELA CONTAS PAGAS (LIQUIDADAS)
+            // 2. CONTAS PAGAS
             const searchPagas = document.getElementById('search-pagas')?.value.toLowerCase() || '';
             const tbodyPagas = document.getElementById('table-pagas-body');
-
             let contasPagas = applyPeriodFilter(fDespesas.filter(d => d.valorPago && d.valorPago > 0), quickPeriodFilterPagas, 'pagamento');
+            if (selectedEmpPagas !== 'all') contasPagas = contasPagas.filter(d => resolveEmpresa(d) === selectedEmpPagas);
 
-            if (selectedEmpPagas !== 'all') {
-                contasPagas = contasPagas.filter(d => resolveEmpresa(d) === selectedEmpPagas);
-            }
-
-            let filteredPagas = contasPagas.filter(d => 
-                (d.descricao || '').toLowerCase().includes(searchPagas) || 
+            let filteredPagas = contasPagas.filter(d =>
+                (d.descricao || '').toLowerCase().includes(searchPagas) ||
                 (d.tipoDespesa || '').toLowerCase().includes(searchPagas) ||
                 resolveEmpresa(d).toLowerCase().includes(searchPagas) ||
                 String(d.codigo || '').toLowerCase().includes(searchPagas)
             );
-
             filteredPagas = sortDespesasList(filteredPagas, 'pagas', companyViewMode.pagas === 'separated');
 
             if (filteredPagas.length === 0) {
@@ -1913,81 +1709,49 @@
             } else {
                 const subtotaisPagas = {};
                 if (companyViewMode.pagas === 'separated') {
-                    for (let i = 0; i < filteredPagas.length; i++) {
-                        const emp = resolveEmpresa(filteredPagas[i]);
-                        subtotaisPagas[emp] = (subtotaisPagas[emp] || 0) + (parseFloat(filteredPagas[i].valorPago) || 0);
-                    }
+                    filteredPagas.forEach(d => {
+                        const emp = resolveEmpresa(d);
+                        subtotaisPagas[emp] = (subtotaisPagas[emp] || 0) + (parseFloat(d.valorPago) || 0);
+                    });
                 }
-
                 let lastEmpPagas = null;
                 const pagasHtml = [];
-                for (let i = 0; i < filteredPagas.length; i++) {
-                    const d = filteredPagas[i];
+                filteredPagas.forEach(d => {
                     const empName = resolveEmpresa(d);
                     if (companyViewMode.pagas === 'separated' && empName !== lastEmpPagas) {
                         lastEmpPagas = empName;
-                        pagasHtml.push(`
-                            <tr class="bg-emerald-950/25 border-y border-emerald-500/20">
-                                <td colspan="13" class="px-3 py-2 text-[11px] font-bold text-emerald-300 uppercase tracking-wider">
-                                    <div class="flex items-center justify-between">
-                                        <span class="flex items-center gap-2">
-                                            <span class="w-2 h-2 rounded-full" style="background-color: ${getCategoryColor(empName)}"></span>
-                                            Empresa: ${escapeHtml(empName)}
-                                        </span>
-                                        <span>Total Pago: ${formatCurrency(subtotaisPagas[empName] || 0)}</span>
-                                    </div>
-                                </td>
-                            </tr>
-                        `);
+                        pagasHtml.push(`<tr class="bg-emerald-950/25 border-y border-emerald-500/20"><td colspan="13" class="px-3 py-2 text-[11px] font-bold text-emerald-300 uppercase tracking-wider"><div class="flex items-center justify-between"><span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background-color: ${getCategoryColor(empName)}"></span>Empresa: ${escapeHtml(empName)}</span><span>Total Pago: ${formatCurrency(subtotaisPagas[empName] || 0)}</span></div></td></tr>`);
                     }
-
                     const isChecked = selectedPagasIds.has(d.id) ? 'checked' : '';
                     const catColor = getCategoryColor(d.tipoDespesa);
                     const empColor = getCategoryColor(empName);
-
                     pagasHtml.push(`
                         <tr class="hover:bg-dark-hover/50 transition">
-                            <td class="p-3 text-center">
-                                <input type="checkbox" ${isChecked} onchange="toggleSelectDespesa(${d.id}, this, 'pagas')" class="rounded bg-dark-input border-dark-border text-brand-600 focus:ring-0 cursor-pointer">
-                            </td>
+                            <td class="p-3 text-center"><input type="checkbox" ${isChecked} onchange="toggleSelectDespesa(${d.id}, this, 'pagas')" class="rounded bg-dark-input border-dark-border text-brand-600 focus:ring-0 cursor-pointer"></td>
                             <td class="p-3 font-mono text-brand-400 font-bold">${d.codigo || '-'}</td>
-                            <td class="p-3">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold border border-white/10 inline-flex items-center gap-1.5" style="background-color: ${empColor}22; color: #f4f4f5;">
-                                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${empColor}"></span>
-                                    ${escapeHtml(empName)}
-                                </span>
-                            </td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold border border-white/10 inline-flex items-center gap-1.5" style="background-color: ${empColor}22; color: #f4f4f5;"><span class="w-1.5 h-1.5 rounded-full" style="background-color: ${empColor}"></span>${escapeHtml(empName)}</span></td>
                             <td class="p-3">${formatDateBR(d.dataLancamento)}</td>
-                            <td class="p-3 font-medium text-white flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full inline-block" style="background-color: ${catColor}"></span>
-                                ${escapeHtml(d.tipoDespesa || 'Geral')}
-                            </td>
+                            <td class="p-3 font-medium text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full inline-block" style="background-color: ${catColor}"></span>${escapeHtml(d.tipoDespesa || 'Geral')}</td>
                             <td class="p-3 text-zinc-300">${escapeHtml(d.descricao || 'Sem descrição')}</td>
                             <td class="p-3">${escapeHtml(d.mes || '-')}</td>
                             <td class="p-3 text-right font-semibold text-zinc-400">${formatCurrency(parseFloat(d.valor) || 0)}</td>
                             <td class="p-3 text-right font-bold text-emerald-400">${formatCurrency(parseFloat(d.valorPago) || 0)}</td>
                             <td class="p-3 text-zinc-400">${formatDateBR(d.dataVencimento)}</td>
                             <td class="p-3 font-semibold text-emerald-300">${formatDateBR(d.dataPagamento)}</td>
-                            <td class="p-3 text-center">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                    Pago
-                                </span>
-                            </td>
-                            <td class="p-3 text-center">
-                                <div class="flex items-center justify-center gap-2">
-                                    <button onclick="openEditDespesaModal(${d.id})" class="text-zinc-400 hover:text-brand-400" title="Editar Conta Paga"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
-                                    <button onclick="deleteDespesa(${d.id})" class="text-zinc-500 hover:text-rose-400" title="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            <td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Pago</span></td>
+                            <td class="p-3 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick="openEditDespesaModal(${d.id})" class="px-2 py-1 rounded bg-brand-600/20 hover:bg-brand-600/40 text-brand-300 border border-brand-500/30 inline-flex items-center gap-1 text-[11px] font-semibold transition" title="Editar Conta Paga">${EDIT_ICON_SVG} Editar</button>
+                                    <button type="button" onclick="deleteDespesa(${d.id})" class="p-1.5 rounded text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Excluir">${TRASH_ICON_SVG}</button>
                                 </div>
                             </td>
                         </tr>
                     `);
-                }
+                });
                 tbodyPagas.innerHTML = pagasHtml.join('');
             }
 
-            updateBulkBars();
-
-            // 3. TABELA ENTRADAS
+            // 3. ENTRADAS
             const tbodyEntradas = document.getElementById('table-entradas-body');
             if (fEntradas.length === 0) {
                 tbodyEntradas.innerHTML = `<tr><td colspan="5" class="p-4 text-center text-zinc-500">Nenhuma entrada lançada.</td></tr>`;
@@ -1998,24 +1762,21 @@
                     return `
                         <tr class="hover:bg-dark-hover/50 transition">
                             <td class="p-3">${formatDateBR(e.data)}</td>
-                            <td class="p-3">
-                                <span class="px-2 py-0.5 rounded text-[10px] font-bold border border-white/10 inline-flex items-center gap-1.5" style="background-color: ${empColor}22; color: #f4f4f5;">
-                                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${empColor}"></span>
-                                    ${escapeHtml(empName)}
-                                </span>
-                            </td>
+                            <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold border border-white/10 inline-flex items-center gap-1.5" style="background-color: ${empColor}22; color: #f4f4f5;"><span class="w-1.5 h-1.5 rounded-full" style="background-color: ${empColor}"></span>${escapeHtml(empName)}</span></td>
                             <td class="p-3 font-medium text-white">${escapeHtml(e.descricao)}</td>
                             <td class="p-3 text-right font-bold text-emerald-400">${formatCurrency(e.valor)}</td>
-                            <td class="p-3 text-center">
-                                <div class="flex items-center justify-center gap-2">
-                                    <button onclick="startEditEntrada(${e.id})" class="text-zinc-400 hover:text-brand-400" title="Editar"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
-                                    <button onclick="deleteEntrada(${e.id})" class="text-zinc-500 hover:text-rose-400" title="Excluir"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                            <td class="p-3 text-center whitespace-nowrap">
+                                <div class="inline-flex items-center justify-center gap-1.5">
+                                    <button type="button" onclick="startEditEntrada(${e.id})" class="px-2 py-1 rounded bg-brand-600/20 hover:bg-brand-600/40 text-brand-300 border border-brand-500/30 inline-flex items-center gap-1 text-[11px] font-semibold transition" title="Editar">${EDIT_ICON_SVG} Editar</button>
+                                    <button type="button" onclick="deleteEntrada(${e.id})" class="p-1.5 rounded text-zinc-400 hover:text-rose-400 hover:bg-rose-500/10 transition" title="Excluir">${TRASH_ICON_SVG}</button>
                                 </div>
                             </td>
                         </tr>
                     `;
                 }).join('');
             }
+
+            updateBulkBars();
         }
 
         function openEditDespesaModal(id) {
@@ -2057,13 +1818,11 @@
         function startEditEntrada(id) {
             const e = entradas.find(item => item.id == id);
             if (!e) return;
-
             document.getElementById('entrada-edit-id').value = e.id;
             document.getElementById('entrada-empresa').value = e.empresa || '';
             document.getElementById('entrada-valor').value = e.valor;
             document.getElementById('entrada-descricao').value = e.descricao;
             document.getElementById('entrada-data').value = e.data;
-
             document.getElementById('form-entrada-title').innerHTML = '<i data-lucide="edit-3" class="w-4 h-4 text-brand-500"></i> Editar Entrada';
             document.getElementById('btn-cancelar-entrada').classList.remove('hidden');
             refreshIconsIfNeeded('edit-entrada');
@@ -2103,182 +1862,83 @@
                 const emp = resolveEmpresa(e);
                 empMap[emp] = (empMap[emp] || 0) + (parseFloat(e.valor) || 0);
             });
-
             const entries = Object.entries(empMap).sort((a, b) => b[1] - a[1]);
             const cardsEl = document.getElementById('recebidos-empresa-cards');
             if (cardsEl) {
-                if (entries.length === 0) {
-                    cardsEl.innerHTML = `<div class="col-span-full text-xs text-zinc-500">Nenhuma entrada registrada para agrupar por empresa.</div>`;
-                } else {
-                    cardsEl.innerHTML = entries.map(([emp, val]) => {
-                        const cor = getCategoryColor(emp);
-                        return `
-                            <div class="bg-dark-bg border border-dark-border p-3 rounded-xl flex items-center justify-between">
-                                <span class="text-xs font-bold text-zinc-200 flex items-center gap-2 truncate pr-2">
-                                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${cor}"></span>
-                                    ${escapeHtml(emp)}
-                                </span>
-                                <span class="text-xs font-extrabold text-emerald-400 whitespace-nowrap">${formatCurrency(val)}</span>
-                            </div>
-                        `;
-                    }).join('');
-                }
+                cardsEl.innerHTML = entries.length === 0
+                    ? `<div class="col-span-full text-xs text-zinc-500">Nenhuma entrada registrada para agrupar por empresa.</div>`
+                    : entries.map(([emp, val]) => `<div class="bg-dark-bg border border-dark-border p-3 rounded-xl flex items-center justify-between"><span class="text-xs font-bold text-zinc-200 flex items-center gap-2 truncate pr-2"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${getCategoryColor(emp)}"></span>${escapeHtml(emp)}</span><span class="text-xs font-extrabold text-emerald-400 whitespace-nowrap">${formatCurrency(val)}</span></div>`).join('');
             }
-
             const elRec = document.getElementById('chart-recebidos-empresa');
             if (!elRec) return;
-
-            let labels = [];
-            let values = [];
-            let bgColors = [];
-
-            if (recebidosChartMode === 'unified') {
-                const totalUnificado = entries.reduce((acc, [, v]) => acc + v, 0);
-                labels = ['Total Recebido (Unificado)'];
-                values = [totalUnificado];
-                bgColors = ['#10b981'];
-            } else {
-                labels = entries.length ? entries.map(([k]) => k) : ['Sem dados'];
-                values = entries.length ? entries.map(([, v]) => v) : [0];
-                bgColors = entries.length ? getColorsForCategories(labels) : ['#3f3f46'];
-            }
-
+            const labels = recebidosChartMode === 'unified' ? ['Total Recebido (Unificado)'] : (entries.length ? entries.map(([k]) => k) : ['Sem dados']);
+            const values = recebidosChartMode === 'unified' ? [entries.reduce((acc, [, v]) => acc + v, 0)] : (entries.length ? entries.map(([, v]) => v) : [0]);
+            const bgColors = recebidosChartMode === 'unified' ? ['#10b981'] : (entries.length ? getColorsForCategories(labels) : ['#3f3f46']);
             upsertChart('recebidosEmpresa', elRec, {
                 type: 'bar',
-                data: {
-                    labels: labels,
-                    datasets: [{
-                        label: recebidosChartMode === 'unified' ? 'Total Recebido (Consolidado)' : 'Valores Recebidos por Empresa',
-                        data: values,
-                        backgroundColor: bgColors,
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    animation: false,
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: (ctx) => formatCurrency(ctx.parsed.y)
-                            }
-                        }
-                    },
-                    scales: {
-                        x: { ticks: { color: '#a1a1aa' } },
-                        y: {
-                            ticks: {
-                                color: '#a1a1aa',
-                                callback: (val) => formatCurrency(val)
-                            }
-                        }
-                    }
-                }
+                data: { labels, datasets: [{ label: recebidosChartMode === 'unified' ? 'Total Recebido (Consolidado)' : 'Valores Recebidos por Empresa', data: values, backgroundColor: bgColors, borderRadius: 6 }] },
+                options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#a1a1aa' } }, y: { ticks: { color: '#a1a1aa' } } } }
             });
         }
 
         function renderCharts(fEntradas, fDespesas) {
             try {
                 renderRecebidosPorEmpresaChart(fEntradas);
-
                 const handleChartClick = (evt, elements, chartInstance) => {
                     if (elements.length > 0) {
-                        const index = elements[0].index;
-                        const label = chartInstance.data.labels[index];
-                        activeCategoryFilter = label;
+                        activeCategoryFilter = chartInstance.data.labels[elements[0].index];
                         updateAll();
                     }
                 };
-
-                const tipoMap = {};
-                const descMap = {};
+                const tipoMap = {}, descMap = {};
                 const months = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-                const entMensal = new Array(12).fill(0);
-                const saiMensal = new Array(12).fill(0);
+                const entMensal = new Array(12).fill(0), saiMensal = new Array(12).fill(0);
 
-                for (let i = 0; i < fEntradas.length; i++) {
-                    const e = fEntradas[i];
+                fEntradas.forEach(e => {
                     if (e.data) {
                         const m = new Date(e.data + 'T00:00:00').getMonth();
                         if (m >= 0 && m < 12) entMensal[m] += parseFloat(e.valor) || 0;
                     }
-                }
+                });
 
-                for (let i = 0; i < fDespesas.length; i++) {
-                    const d = fDespesas[i];
+                fDespesas.forEach(d => {
                     const v = parseFloat(d.valor) || 0;
                     const tipo = d.tipoDespesa || 'Outros';
                     const desc = d.descricao || 'Outros';
                     tipoMap[tipo] = (tipoMap[tipo] || 0) + v;
                     descMap[desc] = (descMap[desc] || 0) + v;
-
                     const dt = d.dataVencimento || d.dataLancamento;
                     let m = -1;
-                    if (d.mes && monthMap[String(d.mes).toLowerCase().trim()] !== undefined) {
-                        m = monthMap[String(d.mes).toLowerCase().trim()];
-                    } else if (dt) {
-                        m = new Date(dt + 'T00:00:00').getMonth();
-                    }
+                    if (d.mes && monthMap[String(d.mes).toLowerCase().trim()] !== undefined) m = monthMap[String(d.mes).toLowerCase().trim()];
+                    else if (dt) m = new Date(dt + 'T00:00:00').getMonth();
                     if (m >= 0 && m < 12) saiMensal[m] += v;
-                }
+                });
 
                 const tipoLabels = Object.keys(tipoMap);
                 const tipoColors = getColorsForCategories(tipoLabels);
 
                 upsertChart('tipo', document.getElementById('chart-tipo-despesa'), {
                     type: 'doughnut',
-                    data: {
-                        labels: tipoLabels.length ? tipoLabels : ['Sem dados'],
-                        datasets: [{ 
-                            data: tipoLabels.length ? Object.values(tipoMap) : [1], 
-                            backgroundColor: tipoLabels.length ? tipoColors : ['#3f3f46'] 
-                        }]
-                    },
+                    data: { labels: tipoLabels.length ? tipoLabels : ['Sem dados'], datasets: [{ data: tipoLabels.length ? Object.values(tipoMap) : [1], backgroundColor: tipoLabels.length ? tipoColors : ['#3f3f46'] }] },
                     options: { responsive: true, maintainAspectRatio: false, animation: false, onClick: handleChartClick, plugins: { legend: { position: 'bottom', labels: { color: '#a1a1aa', font: { size: 10 } } } } }
                 });
 
                 upsertChart('despTipo', document.getElementById('chart-despesas-tipo'), {
                     type: 'bar',
-                    data: {
-                        labels: tipoLabels,
-                        datasets: [{ 
-                            label: 'Valor por Tipo', 
-                            data: Object.values(tipoMap), 
-                            backgroundColor: tipoColors, 
-                            borderRadius: 4 
-                        }]
-                    },
+                    data: { labels: tipoLabels, datasets: [{ label: 'Valor por Tipo', data: Object.values(tipoMap), backgroundColor: tipoColors, borderRadius: 4 }] },
                     options: { responsive: true, maintainAspectRatio: false, animation: false, onClick: handleChartClick, scales: { x: { ticks: { color: '#a1a1aa' } }, y: { ticks: { color: '#a1a1aa' } } } }
                 });
 
                 const descLabels = Object.keys(descMap);
-                const descColors = getColorsForCategories(descLabels);
-
                 upsertChart('despDesc', document.getElementById('chart-despesas-desc'), {
                     type: 'bar',
-                    data: {
-                        labels: descLabels,
-                        datasets: [{ 
-                            label: 'Valor por Descrição', 
-                            data: Object.values(descMap), 
-                            backgroundColor: descColors, 
-                            borderRadius: 4 
-                        }]
-                    },
+                    data: { labels: descLabels, datasets: [{ label: 'Valor por Descrição', data: Object.values(descMap), backgroundColor: getColorsForCategories(descLabels), borderRadius: 4 }] },
                     options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { x: { ticks: { color: '#a1a1aa' } }, y: { ticks: { color: '#a1a1aa' } } } }
                 });
 
                 upsertChart('fluxo', document.getElementById('chart-fluxo-mensal'), {
                     type: 'bar',
-                    data: {
-                        labels: months,
-                        datasets: [
-                            { label: 'Entradas', data: entMensal, backgroundColor: '#10b981', borderRadius: 4 },
-                            { label: 'Saídas', data: saiMensal, backgroundColor: '#7c3aed', borderRadius: 4 }
-                        ]
-                    },
+                    data: { labels: months, datasets: [{ label: 'Entradas', data: entMensal, backgroundColor: '#10b981', borderRadius: 4 }, { label: 'Saídas', data: saiMensal, backgroundColor: '#7c3aed', borderRadius: 4 }] },
                     options: { responsive: true, maintainAspectRatio: false, animation: false, scales: { x: { ticks: { color: '#a1a1aa' } }, y: { ticks: { color: '#a1a1aa' } } } }
                 });
             } catch (err) {
@@ -2289,23 +1949,16 @@
         function updateDiretoria() {
             try {
                 const selectedMonth = document.getElementById('dir-month-select').value;
-
-                let dDespesas = despesas;
-                let dEntradas = entradas;
-
+                let dDespesas = despesas, dEntradas = entradas;
                 let monthsLabels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
-                let entComp = new Array(12).fill(0);
-                let saiComp = new Array(12).fill(0);
+                let entComp = new Array(12).fill(0), saiComp = new Array(12).fill(0);
 
                 entradas.forEach(e => { if (e.data) { const m = new Date(e.data + 'T00:00:00').getMonth(); if (m >= 0 && m < 12) entComp[m] += parseFloat(e.valor) || 0; } });
                 despesas.forEach(d => {
                     const dt = d.dataVencimento || d.dataLancamento;
                     let m = -1;
-                    if (d.mes && monthMap[String(d.mes).toLowerCase().trim()] !== undefined) {
-                        m = monthMap[String(d.mes).toLowerCase().trim()];
-                    } else if (dt) {
-                        m = new Date(dt + 'T00:00:00').getMonth();
-                    }
+                    if (d.mes && monthMap[String(d.mes).toLowerCase().trim()] !== undefined) m = monthMap[String(d.mes).toLowerCase().trim()];
+                    else if (dt) m = new Date(dt + 'T00:00:00').getMonth();
                     if (m >= 0 && m < 12) saiComp[m] += parseFloat(d.valor) || 0;
                 });
 
@@ -2314,149 +1967,63 @@
                     monthsLabels = [monthsLabels[m]];
                     entComp = [entComp[m]];
                     saiComp = [saiComp[m]];
-
                     dDespesas = dDespesas.filter(d => {
-                        if (d.mes && monthMap[String(d.mes).toLowerCase().trim()] !== undefined) {
-                            return monthMap[String(d.mes).toLowerCase().trim()] === m;
-                        }
+                        if (d.mes && monthMap[String(d.mes).toLowerCase().trim()] !== undefined) return monthMap[String(d.mes).toLowerCase().trim()] === m;
                         const dt = d.dataVencimento || d.dataLancamento;
-                        if (dt) {
-                            const parsed = new Date(dt + 'T00:00:00');
-                            return !isNaN(parsed) && parsed.getMonth() === m;
-                        }
-                        return false;
+                        return dt ? new Date(dt + 'T00:00:00').getMonth() === m : false;
                     });
-
-                    dEntradas = dEntradas.filter(e => {
-                        if (!e.data) return false;
-                        const parsed = new Date(e.data + 'T00:00:00');
-                        return !isNaN(parsed) && parsed.getMonth() === m;
-                    });
+                    dEntradas = dEntradas.filter(e => e.data ? new Date(e.data + 'T00:00:00').getMonth() === m : false);
                 }
 
                 const totalEntradas = dEntradas.reduce((acc, e) => acc + (parseFloat(e.valor) || 0), 0);
                 const totalSaidas = dDespesas.reduce((acc, d) => acc + (parseFloat(d.valor) || 0), 0);
                 const resultado = totalEntradas - totalSaidas;
                 const margem = totalEntradas > 0 ? ((resultado / totalEntradas) * 100).toFixed(1) : '0.0';
-
                 const pagas = dDespesas.filter(d => d.valorPago && d.valorPago > 0).reduce((acc, d) => acc + (parseFloat(d.valor) || 0), 0);
-                const pendentes = totalSaidas - pagas;
 
                 document.getElementById('dir-kpi-entradas').textContent = formatCurrency(totalEntradas);
                 document.getElementById('dir-kpi-saidas').textContent = formatCurrency(totalSaidas);
                 document.getElementById('dir-kpi-resultado').textContent = formatCurrency(resultado);
                 document.getElementById('dir-kpi-resultado').className = `text-2xl font-black mt-1 ${resultado >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
                 document.getElementById('dir-kpi-margem').textContent = `Margem Operacional: ${margem}%`;
-                document.getElementById('dir-kpi-pendente').textContent = formatCurrency(pendentes);
+                document.getElementById('dir-kpi-pendente').textContent = formatCurrency(totalSaidas - pagas);
 
                 upsertChart('dirCompMensal', document.getElementById('dir-chart-comparativo-mensal'), {
                     type: 'bar',
-                    data: {
-                        labels: monthsLabels,
-                        datasets: [
-                            { label: 'Entradas (Faturamento)', data: entComp, backgroundColor: '#10b981', borderRadius: 6 },
-                            { label: 'Saídas (Custos)', data: saiComp, backgroundColor: '#ef4444', borderRadius: 6 }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        animation: false,
-                        plugins: { legend: { position: 'bottom', labels: { color: '#a1a1aa' } } },
-                        scales: { x: { ticks: { color: '#a1a1aa' } }, y: { ticks: { color: '#a1a1aa' } } }
-                    }
+                    data: { labels: monthsLabels, datasets: [{ label: 'Entradas (Faturamento)', data: entComp, backgroundColor: '#10b981', borderRadius: 6 }, { label: 'Saídas (Custos)', data: saiComp, backgroundColor: '#ef4444', borderRadius: 6 }] },
+                    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { color: '#a1a1aa' } } }, scales: { x: { ticks: { color: '#a1a1aa' } }, y: { ticks: { color: '#a1a1aa' } } } }
                 });
 
                 upsertChart('dirBalanco', document.getElementById('dir-chart-balanco'), {
                     type: 'bar',
-                    data: {
-                        labels: ['Entradas (Créditos)', 'Saídas (Custos)'],
-                        datasets: [{
-                            data: [totalEntradas, totalSaidas],
-                            backgroundColor: ['#10b981', '#ef4444'],
-                            borderRadius: 6
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        animation: false,
-                        plugins: { legend: { display: false } },
-                        scales: { x: { ticks: { color: '#a1a1aa' } }, y: { ticks: { color: '#a1a1aa' } } }
-                    }
+                    data: { labels: ['Entradas (Créditos)', 'Saídas (Custos)'], datasets: [{ data: [totalEntradas, totalSaidas], backgroundColor: ['#10b981', '#ef4444'], borderRadius: 6 }] },
+                    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#a1a1aa' } }, y: { ticks: { color: '#a1a1aa' } } } }
                 });
 
                 const tipoMap = {};
-                dDespesas.forEach(d => {
-                    const t = d.tipoDespesa || 'Geral';
-                    tipoMap[t] = (tipoMap[t] || 0) + (parseFloat(d.valor) || 0);
-                });
-
+                dDespesas.forEach(d => { const t = d.tipoDespesa || 'Geral'; tipoMap[t] = (tipoMap[t] || 0) + (parseFloat(d.valor) || 0); });
                 const dirTipoKeys = Object.keys(tipoMap);
-                const dirTipoColors = getColorsForCategories(dirTipoKeys);
 
                 upsertChart('dirTipoMes', document.getElementById('dir-chart-tipo'), {
                     type: 'doughnut',
-                    data: {
-                        labels: dirTipoKeys.length ? dirTipoKeys : ['Sem dados'],
-                        datasets: [{
-                            data: dirTipoKeys.length ? Object.values(tipoMap) : [1],
-                            backgroundColor: dirTipoKeys.length ? dirTipoColors : ['#3f3f46']
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        animation: false,
-                        plugins: { legend: { position: 'bottom', labels: { color: '#a1a1aa', font: { size: 10 } } } }
-                    }
+                    data: { labels: dirTipoKeys.length ? dirTipoKeys : ['Sem dados'], datasets: [{ data: dirTipoKeys.length ? Object.values(tipoMap) : [1], backgroundColor: dirTipoKeys.length ? getColorsForCategories(dirTipoKeys) : ['#3f3f46'] }] },
+                    options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { color: '#a1a1aa', font: { size: 10 } } } } }
                 });
 
                 const tbodyTipos = document.getElementById('dir-table-tipos-body');
-                if (dirTipoKeys.length === 0) {
-                    tbodyTipos.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-zinc-500">Nenhuma despesa registrada para o mês selecionado.</td></tr>`;
-                } else {
-                    tbodyTipos.innerHTML = dirTipoKeys.map(tipo => {
+                tbodyTipos.innerHTML = dirTipoKeys.length === 0
+                    ? `<tr><td colspan="4" class="p-4 text-center text-zinc-500">Nenhuma despesa registrada para o mês selecionado.</td></tr>`
+                    : dirTipoKeys.map(tipo => {
                         const val = tipoMap[tipo];
                         const part = totalSaidas > 0 ? ((val / totalSaidas) * 100).toFixed(1) : '0.0';
-                        const catColor = getCategoryColor(tipo);
-                        return `
-                            <tr class="hover:bg-dark-hover/50 transition">
-                                <td class="p-3 font-medium text-white flex items-center gap-2">
-                                    <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: ${catColor}"></span>
-                                    ${escapeHtml(tipo)}
-                                </td>
-                                <td class="p-3 text-right font-bold text-rose-400">${formatCurrency(val)}</td>
-                                <td class="p-3 text-right font-semibold text-zinc-300">${part}%</td>
-                                <td class="p-3 text-center">
-                                    <span class="px-2 py-0.5 rounded text-[10px] font-bold ${val > (totalSaidas * 0.3) ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-brand-500/10 text-brand-400 border border-brand-500/20'}">
-                                        ${val > (totalSaidas * 0.3) ? 'Alto Impacto' : 'Normal'}
-                                    </span>
-                                </td>
-                            </tr>
-                        `;
+                        return `<tr class="hover:bg-dark-hover/50 transition"><td class="p-3 font-medium text-white flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: ${getCategoryColor(tipo)}"></span>${escapeHtml(tipo)}</td><td class="p-3 text-right font-bold text-rose-400">${formatCurrency(val)}</td><td class="p-3 text-right font-semibold text-zinc-300">${part}%</td><td class="p-3 text-center"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${val > (totalSaidas * 0.3) ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : 'bg-brand-500/10 text-brand-400 border border-brand-500/20'}">${val > (totalSaidas * 0.3) ? 'Alto Impacto' : 'Normal'}</span></td></tr>`;
                     }).join('');
-                }
 
                 const sortedDespesas = [...dDespesas].sort((a, b) => b.valor - a.valor).slice(0, 5);
                 const containerTop = document.getElementById('dir-top-gastos-list');
-
-                if (sortedDespesas.length === 0) {
-                    containerTop.innerHTML = `<div class="text-xs text-zinc-500 text-center py-4">Sem registros no período</div>`;
-                } else {
-                    containerTop.innerHTML = sortedDespesas.map((item, idx) => `
-                        <div class="flex items-center justify-between p-3 bg-dark-bg border border-dark-border rounded-xl">
-                            <div class="flex items-center gap-3">
-                                <span class="w-6 h-6 rounded-full bg-brand-600/20 text-brand-400 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
-                                <div>
-                                    <div class="text-xs font-bold text-white">${escapeHtml(item.descricao || 'Sem descrição')}</div>
-                                    <div class="text-[10px] text-zinc-400">${escapeHtml(item.tipoDespesa || 'Geral')} • ${escapeHtml(resolveEmpresa(item))}</div>
-                                </div>
-                            </div>
-                            <div class="text-xs font-black text-rose-400">${formatCurrency(item.valor)}</div>
-                        </div>
-                    `).join('');
-                }
+                containerTop.innerHTML = sortedDespesas.length === 0
+                    ? `<div class="text-xs text-zinc-500 text-center py-4">Sem registros no período</div>`
+                    : sortedDespesas.map((item, idx) => `<div class="flex items-center justify-between p-3 bg-dark-bg border border-dark-border rounded-xl"><div class="flex items-center gap-3"><span class="w-6 h-6 rounded-full bg-brand-600/20 text-brand-400 text-xs font-bold flex items-center justify-center">${idx + 1}</span><div><div class="text-xs font-bold text-white">${escapeHtml(item.descricao || 'Sem descrição')}</div><div class="text-[10px] text-zinc-400">${escapeHtml(item.tipoDespesa || 'Geral')} • ${escapeHtml(resolveEmpresa(item))}</div></div></div><div class="text-xs font-black text-rose-400">${formatCurrency(item.valor)}</div></div>`).join('');
             } catch (err) {
                 console.error("Erro diretoria:", err);
             }
@@ -2465,18 +2032,12 @@
         function formatDateVal(val) {
             if (!val) return '';
             if (val instanceof Date) {
-                const y = val.getFullYear();
-                const m = String(val.getMonth() + 1).padStart(2, '0');
-                const d = String(val.getDate()).padStart(2, '0');
-                return `${y}-${m}-${d}`;
+                return `${val.getFullYear()}-${String(val.getMonth() + 1).padStart(2, '0')}-${String(val.getDate()).padStart(2, '0')}`;
             }
             const s = String(val).trim();
             if (s.includes('/')) {
                 const parts = s.split('/');
-                if (parts.length === 3) {
-                    if (parts[0].length === 4) return `${parts[0]}-${parts[1]}-${parts[2]}`;
-                    return `${parts[2]}-${parts[1]}-${parts[0]}`;
-                }
+                if (parts.length === 3) return parts[0].length === 4 ? `${parts[0]}-${parts[1]}-${parts[2]}` : `${parts[2]}-${parts[1]}-${parts[0]}`;
             }
             return s.substring(0, 10);
         }
@@ -2486,9 +2047,7 @@
             const s = String(val).trim();
             if (s.includes('-')) {
                 const parts = s.split('T')[0].split('-');
-                if (parts.length === 3) {
-                    return `${parts[2]}/${parts[1]}/${parts[0]}`;
-                }
+                if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
             }
             return s;
         }
@@ -2502,14 +2061,11 @@
                 const workbook = XLSX.read(data, { type: 'array', cellDates: true });
                 const worksheet = workbook.Sheets[workbook.SheetNames[0]];
                 const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
-
-                let atualizados = 0;
-                let novos = 0;
+                let atualizados = 0, novos = 0;
 
                 for (let i = 1; i < json.length; i++) {
                     const row = json[i];
                     if (!row || row.length === 0) continue;
-
                     const codigo = parseInt(row[0]) || i;
                     const valTotal = parseFloat(row[5]) || 0;
                     const valPago = parseFloat(row[6]) || 0;
@@ -2526,7 +2082,7 @@
                     }
 
                     const itemImportado = {
-                        codigo: codigo,
+                        codigo,
                         empresa: row[9] ? String(row[9]).trim() : '',
                         dataLancamento: formatDateVal(row[1]),
                         tipoDespesa: row[2] || 'Geral',
@@ -2540,16 +2096,17 @@
                     };
 
                     const indexExistente = despesas.findIndex(d => Number(d.codigo) === Number(itemImportado.codigo));
-
                     if (indexExistente !== -1) {
-                        despesas[indexExistente].valorPago = itemImportado.valorPago;
-                        despesas[indexExistente].status = itemImportado.valorPago > 0 ? 'Pago' : 'Pendente';
-                        despesas[indexExistente].valor = itemImportado.valor || despesas[indexExistente].valor;
-                        despesas[indexExistente].dataVencimento = itemImportado.dataVencimento || despesas[indexExistente].dataVencimento;
-                        despesas[indexExistente].dataPagamento = itemImportado.dataPagamento || despesas[indexExistente].dataPagamento;
-                        despesas[indexExistente].dataLancamento = itemImportado.dataLancamento || despesas[indexExistente].dataLancamento;
-                        despesas[indexExistente].tipoDespesa = itemImportado.tipoDespesa || despesas[indexExistente].tipoDespesa;
-                        despesas[indexExistente].descricao = itemImportado.descricao || despesas[indexExistente].descricao;
+                        Object.assign(despesas[indexExistente], {
+                            valorPago: itemImportado.valorPago,
+                            status: itemImportado.valorPago > 0 ? 'Pago' : 'Pendente',
+                            valor: itemImportado.valor || despesas[indexExistente].valor,
+                            dataVencimento: itemImportado.dataVencimento || despesas[indexExistente].dataVencimento,
+                            dataPagamento: itemImportado.dataPagamento || despesas[indexExistente].dataPagamento,
+                            dataLancamento: itemImportado.dataLancamento || despesas[indexExistente].dataLancamento,
+                            tipoDespesa: itemImportado.tipoDespesa || despesas[indexExistente].tipoDespesa,
+                            descricao: itemImportado.descricao || despesas[indexExistente].descricao
+                        });
                         if (itemImportado.empresa) despesas[indexExistente].empresa = itemImportado.empresa;
                         atualizados++;
                     } else {
@@ -2557,10 +2114,11 @@
                         novos++;
                     }
                 }
-
                 e.target.value = '';
                 saveAndSyncData();
-                alert(`Planilha importada com sucesso!\n• ${novos} novos itens.\n• ${atualizados} itens atualizados.`);
+                alert(`Planilha importada com sucesso!
+• ${novos} novos itens.
+• ${atualizados} itens atualizados.`);
                 updateAll();
             };
             reader.readAsArrayBuffer(file);
@@ -2591,7 +2149,7 @@
                 <tr class="hover:bg-dark-hover/50 transition">
                     <td class="p-3 font-medium text-white">${escapeHtml(u.email)}</td>
                     <td class="p-3"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${u.role === 'MASTER' ? 'bg-brand-500/20 text-brand-400' : 'bg-zinc-800 text-zinc-300'}">${escapeHtml(u.role)}</span></td>
-                    <td class="p-3 text-center">${u.role !== 'MASTER' ? `<button onclick="deleteUser(${idx})" class="text-zinc-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : '-'}</td>
+                    <td class="p-3 text-center">${u.role !== 'MASTER' ? `<button type="button" onclick="deleteUser(${idx})" class="text-zinc-500 hover:text-rose-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : '-'}</td>
                 </tr>
             `).join('');
             refreshIconsIfNeeded('users-' + users.length);
